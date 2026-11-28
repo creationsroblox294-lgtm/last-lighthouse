@@ -32,6 +32,9 @@ local EVENT_NAMES = {
 	"RedeemCode", -- client -> server: (code: string) redeem a code for Brass
 	"HitConfirm", -- server -> attacker: (at: Vector3, target: Instance?, damage: number, killed: boolean, weapon: string) your hit landed
 	"QuickPlay", -- client -> server: () the big PLAY button: put me on the best boat
+	"Trade", -- client -> server: (itemId: string) buy from the trader
+	"Traded", -- server -> client: (buyer: Player, itemId: string) someone traded for something
+	"Dialogue", -- server -> client: (speaker: string, lines: { string }) someone speaks to you
 }
 
 local Remotes = {}

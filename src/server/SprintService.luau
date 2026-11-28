@@ -76,7 +76,9 @@ function SprintService.Start()
 					sprint = false
 				end
 			elseif now >= s.restAt then
-				s.stamina = math.min(S.MaxStamina, s.stamina + S.RegenPerSecond * step)
+				-- Bitter Tonic (TraderService) sets StaminaRegen on the player
+				local boost = player:GetAttribute("StaminaRegen")
+				s.stamina = math.min(S.MaxStamina, s.stamina + S.RegenPerSecond * step * (if typeof(boost) == "number" then boost else 1))
 			end
 			Movement.SetSprinting(player, sprint)
 			local shown = math.floor(s.stamina + 0.5)

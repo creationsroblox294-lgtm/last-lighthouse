@@ -37,6 +37,14 @@ local lampPart: BasePart? = nil
 local lampLight: PointLight? = nil
 local lastAim: { [Player]: number } = {}
 
+-- Bonuses from the trader and the quest (run-scoped; cleared by Reset)
+--   MaxFuel: added to the tank   Drain: fuel-use multiplier   Burner: the cracked burner's waste
+--   Radius: studs added to the safe circle   Beam: beam damage multiplier
+local bonus = { MaxFuel = 0, Drain = 1, Burner = 1, Radius = 0, Beam = 1 }
+local function maxFuel(): number
+	return L.MaxFuel + bonus.MaxFuel
+end
+
 local function now(): number
 	return Workspace:GetServerTimeNow()
 end
@@ -99,8 +107,8 @@ local function updateRadius()
 		radius = 0
 		return
 	end
-	local base = L.LensRadius[lensTier] or L.LensRadius[1]
-	local frac = fuel / L.MaxFuel
+	local base = (L.LensRadius[lensTier] or L.LensRadius[1]) + bonus.Radius
+	local frac = fuel / maxFuel()
 	radius = base * (L.MinRadiusFraction + (1 - L.MinRadiusFraction) * frac) * radiusScale
 end
 
@@ -111,7 +119,7 @@ local function updateLamp()
 	end
 	if fuel > 0 then
 		lamp.Material = Enum.Material.Neon
-		lamp.Color = if fuel / L.MaxFuel < L.LowFuelFraction
+		lamp.Color = if fuel / maxFuel() < L.LowFuelFraction
 			then Color3.fromRGB(255, 150, 80)
 			else Color3.fromRGB(255, 221, 140)
 	else
@@ -131,7 +139,7 @@ end
 
 local function publish()
 	state:SetAttribute("Fuel", round1(fuel))
-	state:SetAttribute("MaxFuel", L.MaxFuel)
+	state:SetAttribute("MaxFuel", maxFuel())
 	state:SetAttribute("Radius", round1(radius))
 	state:SetAttribute("IsLit", fuel > 0)
 	state:SetAttribute("BeamAngle", round1(beamAngle))
@@ -143,7 +151,7 @@ end
 
 local function setFuel(value: number)
 	local before = fuel
-	fuel = math.clamp(value, 0, L.MaxFuel)
+	fuel = math.clamp(value, 0, maxFuel())
 	if before > 0 and fuel <= 0 then
 		lightsOutSince = now()
 		Remotes.notify(nil, `The lamp is out! Refuel it within {L.LightsOutGrace} seconds!`, "Alarm")
@@ -190,7 +198,22 @@ local function releaseControl()
 	aimTarget = nil
 end
 
+-- Set one of the bonuses above (TraderService, QuestService)
+function LightService.SetBonus(name: string, value: number)
+	if (bonus :: any)[name] == nil then
+		return
+	end
+	(bonus :: any)[name] = value
+	setFuel(fuel)
+	publish()
+end
+
+function LightService.BeamMultiplier(): number
+	return bonus.Beam
+end
+
 function LightService.Reset()
+	bonus.MaxFuel, bonus.Drain, bonus.Burner, bonus.Radius, bonus.Beam = 0, 1, 1, 0, 1
 	releaseControl()
 	leaking = false
 	lensTier = 1
@@ -212,6 +235,7 @@ local function tick(dt: number)
 		if leaking then
 			drain *= L.LeakDrainMultiplier
 		end
+		drain *= bonus.Drain * bonus.Burner
 		-- Studio only: DebugDrainMultiplier attribute on Workspace speeds up fuel drain for testing
 		local debugDrain = Workspace:GetAttribute("DebugDrainMultiplier")
 		if RunService:IsStudio() and typeof(debugDrain) == "number" then

@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local StormState = require(Shared:WaitForChild("StormState"))
 local StormFXController = require(script.Parent:WaitForChild("StormFXController"))
+local FogController = require(script.Parent:WaitForChild("FogController"))
 local Common = require(script.Parent:WaitForChild("StormFX"):WaitForChild("Common"))
 
 local WeatherController = {}
@@ -74,7 +75,9 @@ function WeatherController.Start()
 			return
 		end
 		-- the rain eases in and out and sways with the gusts instead of switching on and off
-		rain.Rate += (rainGoal - rain.Rate) * (1 - math.exp(-dt / 2.5))
+		-- (no rain under the island: it stops within a moment of going underground)
+		local underground = FogController.InCave()
+		rain.Rate += ((if underground then 0 else rainGoal) - rain.Rate) * (1 - math.exp(-dt / (if underground then 0.3 else 2.5)))
 		local push = Common.gustAt(os.clock()) * 14
 		rain.Acceleration = push
 		cloud.CFrame = CFrame.new(camera.CFrame.Position + Vector3.new(0, 45, 0) - push * 0.6)

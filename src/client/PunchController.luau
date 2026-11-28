@@ -101,7 +101,7 @@ local function flash(at: Vector3)
 	p.CanTouch = false
 	p.Shape = Enum.PartType.Ball
 	p.Material = Enum.Material.Neon
-	p.Color = Color3.fromRGB(255, 240, 210)
+	p.Color = Color3.fromRGB(236, 230, 216)
 	p.Size = Vector3.new(0.6, 0.6, 0.6)
 	p.Position = at
 	p.Parent = Workspace

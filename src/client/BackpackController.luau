@@ -23,13 +23,15 @@ local player = Players.LocalPlayer
 local UI = Config.UI
 
 -- what each kind looks like: its icon, its name and its tiny 3D piece
-local KINDS = { "Wood", "Scrap", "Oil", "RawFish", "Fish", "WhaleOil" }
+local KINDS = { "Wood", "Scrap", "Oil", "RawFish", "Fish", "Ore", "Crystal", "WhaleOil" }
 local INFO: { [string]: { icon: string, name: string, size: Vector3, color: Color3, material: Enum.Material, shape: Enum.PartType? } } = {
 	Wood = { icon = UI.Items.Wood, name = "Wood", size = Vector3.new(0.45, 1.3, 0.45), color = Color3.fromRGB(150, 104, 62), material = Enum.Material.Wood, shape = Enum.PartType.Cylinder },
 	Scrap = { icon = UI.Items.Scrap, name = "Scrap", size = Vector3.new(0.8, 0.45, 0.6), color = Color3.fromRGB(140, 120, 104), material = Enum.Material.CorrodedMetal },
 	Oil = { icon = UI.Items.Oil, name = "Oil", size = Vector3.new(0.9, 0.7, 0.7), color = Color3.fromRGB(170, 40, 34), material = Enum.Material.Metal, shape = Enum.PartType.Cylinder },
 	RawFish = { icon = UI.Items.RawFish, name = "Raw fish", size = Vector3.new(0.35, 0.5, 1.1), color = Color3.fromRGB(160, 182, 196), material = Enum.Material.SmoothPlastic },
 	Fish = { icon = UI.Items.CookedFish, name = "Cooked fish", size = Vector3.new(0.35, 0.5, 1.1), color = Color3.fromRGB(205, 130, 60), material = Enum.Material.SmoothPlastic },
+	Ore = { icon = UI.Items.Ore, name = "Iron ore", size = Vector3.new(0.7, 0.55, 0.6), color = Color3.fromRGB(120, 96, 84), material = Enum.Material.Slate },
+	Crystal = { icon = UI.Items.Crystal, name = "Cave crystal", size = Vector3.new(0.35, 0.9, 0.35), color = Color3.fromRGB(110, 235, 225), material = Enum.Material.Neon },
 	WhaleOil = { icon = UI.Items.WhaleOil, name = "Whale oil", size = Vector3.new(0.6, 0.8, 0.6), color = Color3.fromRGB(255, 205, 90), material = Enum.Material.Neon },
 }
 
@@ -52,9 +54,19 @@ function BackpackController.Start()
 	button.AnchorPoint = Vector2.new(1, 1)
 	button.Position = if touch then UDim2.new(1, -16, 1, -170) else UDim2.new(1, -20, 1, -24)
 	button.Size = UDim2.fromOffset(92, 92)
-	button.BackgroundTransparency = 1
-	button.Image = UI.RoundButton
+	-- a plain dark disc with a hairline ring
+	button.Image = ""
+	button.BackgroundColor3 = Color3.fromRGB(11, 13, 17)
+	button.BackgroundTransparency = 0.1
 	button.AutoButtonColor = false
+	local disc = Instance.new("UICorner")
+	disc.CornerRadius = UDim.new(1, 0)
+	disc.Parent = button
+	local ring = Instance.new("UIStroke")
+	ring.Color = Color3.fromRGB(201, 164, 98)
+	ring.Transparency = 0.5
+	ring.Thickness = 1.5
+	ring.Parent = button
 	button.Parent = gui
 	local bag = Instance.new("ImageLabel")
 	bag.Name = "Bag"
@@ -62,19 +74,26 @@ function BackpackController.Start()
 	bag.Image = UI.Items.Backpack
 	bag.AnchorPoint = Vector2.new(0.5, 0.5)
 	bag.Position = UDim2.fromScale(0.5, 0.47)
-	bag.Size = UDim2.fromScale(0.72, 0.72)
+	bag.Size = UDim2.fromScale(0.56, 0.56)
 	bag.ScaleType = Enum.ScaleType.Fit
 	bag.Parent = button
 	local bagScale = Instance.new("UIScale")
 	bagScale.Parent = bag
 	-- the count, on a small brass plate under the bag
 	local plate = Instance.new("ImageLabel")
-	plate.BackgroundTransparency = 1
-	plate.Image = UI.PillButton
-	plate.ScaleType = Enum.ScaleType.Fit
+	plate.Image = ""
+	plate.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
+	plate.BackgroundTransparency = 0
+	local plateCorner = Instance.new("UICorner")
+	plateCorner.CornerRadius = UDim.new(1, 0)
+	plateCorner.Parent = plate
+	local plateRing = Instance.new("UIStroke")
+	plateRing.Color = Color3.fromRGB(201, 164, 98)
+	plateRing.Transparency = 0.5
+	plateRing.Parent = plate
 	plate.AnchorPoint = Vector2.new(0.5, 0.5)
 	plate.Position = UDim2.new(0.5, 0, 1, -4)
-	plate.Size = UDim2.fromOffset(70, 26)
+	plate.Size = UDim2.fromOffset(62, 22)
 	plate.ZIndex = 2
 	plate.Parent = button
 	local countLabel = Instance.new("TextLabel")
@@ -82,7 +101,7 @@ function BackpackController.Start()
 	countLabel.Size = UDim2.fromScale(1, 1)
 	countLabel.Font = Enum.Font.GothamBlack
 	countLabel.TextScaled = true
-	countLabel.TextColor3 = Color3.fromRGB(40, 26, 10)
+	countLabel.TextColor3 = Color3.fromRGB(236, 230, 216)
 	countLabel.Text = "0/20"
 	countLabel.ZIndex = 3
 	local pad = Instance.new("UIPadding")
@@ -97,7 +116,7 @@ function BackpackController.Start()
 	keyHint.Size = UDim2.fromOffset(90, 16)
 	keyHint.Font = Enum.Font.GothamBold
 	keyHint.TextSize = 12
-	keyHint.TextColor3 = Color3.fromRGB(255, 240, 210)
+	keyHint.TextColor3 = Color3.fromRGB(236, 230, 216)
 	keyHint.TextStrokeTransparency = 0.3
 	keyHint.Text = if touch then "" else "B · Backpack"
 	keyHint.Parent = button
@@ -187,7 +206,7 @@ function BackpackController.Start()
 		cell.Name = kind
 		cell.Text = ""
 		cell.LayoutOrder = i
-		cell.BackgroundColor3 = Color3.fromRGB(14, 20, 32)
+		cell.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
 		cell.BackgroundTransparency = 0.25
 		cell.AutoButtonColor = true
 		cell.Visible = false
@@ -195,7 +214,7 @@ function BackpackController.Start()
 		corner.CornerRadius = UDim.new(0, 10)
 		corner.Parent = cell
 		local stroke = Instance.new("UIStroke")
-		stroke.Color = Color3.fromRGB(190, 150, 80)
+		stroke.Color = Color3.fromRGB(96, 90, 78)
 		stroke.Thickness = 1.5
 		stroke.Transparency = 0.3
 		stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
@@ -237,7 +256,7 @@ function BackpackController.Start()
 		local total = tonumber(player:GetAttribute("PackTotal")) or 0
 		local size = tonumber(player:GetAttribute("PackSize")) or Config.Resources.BackpackSize
 		countLabel.Text = `{total}/{size}`
-		countLabel.TextColor3 = if total >= size then Color3.fromRGB(150, 20, 10) else Color3.fromRGB(40, 26, 10)
+		countLabel.TextColor3 = if total >= size then Color3.fromRGB(230, 110, 96) else Color3.fromRGB(236, 230, 216)
 		fullFill.Size = UDim2.fromScale(math.clamp(total / size, 0, 1), 1)
 		fullFill.BackgroundColor3 = if total >= size then Color3.fromRGB(230, 90, 60) else Color3.fromRGB(200, 160, 90)
 		fullText.Text = if total >= size then `FULL  {total}/{size}` else `{total}/{size}`

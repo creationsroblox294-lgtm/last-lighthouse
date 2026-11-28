@@ -206,11 +206,11 @@ function HUDController.Start()
 	leftLimit.MaxSize = Vector2.new(300, 170)
 	leftLimit.Parent = left
 	UISkin.panel(left)
-	local _, fuelFill, fuelLabel = bar(left, "Fuel", UDim2.fromScale(0.05, 0.07), UDim2.fromScale(0.9, 0.26), Color3.fromRGB(255, 205, 90))
+	local _, fuelFill, fuelLabel = bar(left, "Fuel", UDim2.fromScale(0.05, 0.09), UDim2.fromScale(0.9, 0.22), Color3.fromRGB(214, 168, 86))
 	local floorBars: { [string]: { fill: Frame, label: TextLabel } } = {}
 	local floorNames = { GroundFloor = "Ground floor", BunkRoom = "Bunk room", LampRoom = "Lamp room" }
 	for i, name in Config.Tower.Floors do
-		local _, fill, label = bar(left, name, UDim2.fromScale(0.05, 0.38 + (i - 1) * 0.2), UDim2.fromScale(0.9, 0.16), Color3.fromRGB(120, 170, 220))
+		local _, fill, label = bar(left, name, UDim2.fromScale(0.05, 0.38 + (i - 1) * 0.2), UDim2.fromScale(0.9, 0.15), Color3.fromRGB(92, 118, 142))
 		floorBars[name] = { fill = fill, label = label }
 		label.Text = floorNames[name]
 	end
@@ -404,7 +404,7 @@ function HUDController.Start()
 		fuelFill.Size = UDim2.fromScale(frac, 1)
 		fuelFill.BackgroundColor3 = if frac <= 0 then Color3.fromRGB(90, 90, 90)
 			elseif frac < Config.Light.LowFuelFraction then Color3.fromRGB(255, 110, 70)
-			else Color3.fromRGB(255, 205, 90)
+			else Color3.fromRGB(214, 168, 86)
 		fuelLabel.Text = if frac <= 0 then "LAMP OUT" else `Lamp fuel {math.floor(frac * 100 + 0.5)}%`
 		releaseButton.Visible = light:GetAttribute("Controller") == player.Name
 	end
@@ -418,7 +418,7 @@ function HUDController.Start()
 			b.fill.Size = UDim2.fromScale(frac, 1)
 			b.fill.BackgroundColor3 = if frac <= 0 then Color3.fromRGB(120, 50, 50)
 				elseif frac < 0.4 then Color3.fromRGB(230, 140, 70)
-				else Color3.fromRGB(120, 170, 220)
+				else Color3.fromRGB(92, 118, 142)
 		end
 	end
 	tower.AttributeChanged:Connect(refreshTower)

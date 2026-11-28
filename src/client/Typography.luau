@@ -1,6 +1,6 @@
 --!strict
 -- Typography: one type system for every screen, instead of Roblox's default Gotham.
---   Headings / big numbers:  Merriweather Heavy (a sturdy nautical serif)
+--   Headings / big numbers:  Merriweather Bold (a sturdy serif)
 --   Buttons / labels:        Builder Sans Bold / SemiBold
 --   Body text:               Builder Sans Medium
 -- Controllers keep writing Enum.Font.Gotham* (and FredokaOne for the old heading style); this
@@ -15,7 +15,7 @@ local Typography = {}
 local SERIF = "rbxasset://fonts/families/Merriweather.json"
 local SANS = "rbxasset://fonts/families/BuilderSans.json"
 
-Typography.Heading = Font.new(SERIF, Enum.FontWeight.Heavy)
+Typography.Heading = Font.new(SERIF, Enum.FontWeight.Bold)
 Typography.Bold = Font.new(SANS, Enum.FontWeight.Bold)
 Typography.SemiBold = Font.new(SANS, Enum.FontWeight.SemiBold)
 Typography.Body = Font.new(SANS, Enum.FontWeight.Medium)

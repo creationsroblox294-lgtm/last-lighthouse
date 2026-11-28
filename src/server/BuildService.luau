@@ -93,12 +93,18 @@ function BuildService.CanRespawn(): boolean
 	return (health.BunkRoom or 0) > 0
 end
 
+-- Storm Shutters (TraderService) scale the damage floors take
+local floorDamageScale = 1
+function BuildService.SetFloorDamageScale(scale: number)
+	floorDamageScale = scale
+end
+
 function BuildService.DamageFloor(name: string, amount: number)
 	local before = health[name]
 	if not before or before <= 0 then
 		return
 	end
-	health[name] = math.max(0, before - amount)
+	health[name] = math.max(0, before - amount * floorDamageScale)
 	if health[name] <= 0 then
 		local label = FLOOR_LABEL[name] or name
 		local extra = if name == "BunkRoom" then " No one can respawn until it's repaired."
@@ -274,6 +280,7 @@ local function makeBarricades()
 end
 
 function BuildService.Reset()
+	floorDamageScale = 1
 	for _, name in T.Floors do
 		health[name] = T.FloorMaxHealth
 		paintFloor(name)

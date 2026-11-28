@@ -305,7 +305,7 @@ local function label(parent: Instance, text: string, size: UDim2, pos: UDim2, fo
 	l.Font = font
 	l.Text = text
 	l.TextScaled = true
-	l.TextColor3 = color or Color3.fromRGB(255, 240, 210)
+	l.TextColor3 = color or Color3.fromRGB(236, 230, 216)
 	l.TextStrokeColor3 = Color3.fromRGB(20, 14, 10)
 	l.TextStrokeTransparency = 0.4
 	l.ZIndex = 3
@@ -348,7 +348,7 @@ local function makeUi(): Ui
 	aboard.BackgroundTransparency = 1
 	aboard.Visible = false
 	UISkin.panel(aboard)
-	local aboardTitle = label(aboard, "BOAT 1", UDim2.new(0.86, 0, 0, 34), UDim2.new(0.07, 0, 0, 14), Enum.Font.GothamBlack, 30, Color3.fromRGB(255, 214, 120))
+	local aboardTitle = label(aboard, "BOAT 1", UDim2.new(0.86, 0, 0, 34), UDim2.new(0.07, 0, 0, 14), Enum.Font.GothamBlack, 30, Color3.fromRGB(214, 176, 108))
 	local aboardInfo = label(aboard, "", UDim2.new(0.86, 0, 0, 26), UDim2.new(0.07, 0, 0, 50), Enum.Font.GothamBold, 22)
 	local function button(parent: Instance, text: string, size: UDim2, pos: UDim2, maxText: number): TextButton
 		local b = Instance.new("TextButton")
@@ -414,7 +414,7 @@ local function makeUi(): Ui
 	picker.BackgroundTransparency = 1
 	picker.Visible = false
 	UISkin.panel(picker)
-	label(picker, "CREATE YOUR PARTY", UDim2.new(0.86, 0, 0, 36), UDim2.new(0.07, 0, 0, 18), Enum.Font.GothamBlack, 32, Color3.fromRGB(255, 214, 120))
+	label(picker, "CREATE YOUR PARTY", UDim2.new(0.86, 0, 0, 36), UDim2.new(0.07, 0, 0, 18), Enum.Font.GothamBlack, 32, Color3.fromRGB(214, 176, 108))
 	local pickerInfo = label(picker, "How many sailors on this boat?", UDim2.new(0.86, 0, 0, 24), UDim2.new(0.07, 0, 0, 58), Enum.Font.GothamBold, 21)
 	local sizes: { TextButton } = {}
 	for n = 1, Config.Lobby.PartySize do
@@ -423,7 +423,7 @@ local function makeUi(): Ui
 		b.Name = "Size" .. n
 		table.insert(sizes, b)
 	end
-	local note = label(picker, "Others can join until it's full, then you set sail.", UDim2.new(0.86, 0, 0, 20), UDim2.new(0.07, 0, 0, 190), Enum.Font.Gotham, 17, Color3.fromRGB(200, 210, 225))
+	local note = label(picker, "Others can join until it's full, then you set sail.", UDim2.new(0.86, 0, 0, 20), UDim2.new(0.07, 0, 0, 190), Enum.Font.Gotham, 17, Color3.fromRGB(150, 156, 166))
 	note.Name = "Note"
 	picker.Parent = gui
 	-- fade to black when your boat leaves
@@ -478,9 +478,9 @@ local function makeSign(boat: Model): Sign?
 	back.Parent = bb
 	UISkin.panel(back)
 	local number = boat:GetAttribute("Number") or 1
-	local title = label(back, `BOAT {number}`, UDim2.fromScale(0.8, 0.26), UDim2.fromScale(0.1, 0.1), Enum.Font.GothamBlack, 60, Color3.fromRGB(255, 214, 120))
+	local title = label(back, `BOAT {number}`, UDim2.fromScale(0.8, 0.26), UDim2.fromScale(0.1, 0.1), Enum.Font.GothamBlack, 60, Color3.fromRGB(214, 176, 108))
 	local count = label(back, "Free boat", UDim2.fromScale(0.8, 0.18), UDim2.fromScale(0.1, 0.37), Enum.Font.GothamBold, 44)
-	local time = label(back, "Step aboard to start a party", UDim2.fromScale(0.8, 0.15), UDim2.fromScale(0.1, 0.56), Enum.Font.Gotham, 36, Color3.fromRGB(200, 210, 225))
+	local time = label(back, "Step aboard to start a party", UDim2.fromScale(0.8, 0.15), UDim2.fromScale(0.1, 0.56), Enum.Font.Gotham, 36, Color3.fromRGB(150, 156, 166))
 	local dots = {}
 	for i = 1, Config.Lobby.PartySize do
 		local d = Instance.new("Frame")
@@ -495,7 +495,7 @@ local function makeSign(boat: Model): Sign?
 		corner.CornerRadius = UDim.new(1, 0)
 		corner.Parent = d
 		local stroke = Instance.new("UIStroke")
-		stroke.Color = Color3.fromRGB(196, 150, 70)
+		stroke.Color = Color3.fromRGB(201, 164, 98)
 		stroke.Thickness = 1.5
 		stroke.Parent = d
 		d.Parent = back

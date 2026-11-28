@@ -25,11 +25,11 @@ local KeeperController = {}
 
 local player = Players.LocalPlayer
 local K = Config.Keeper
-local GOLD = Color3.fromRGB(255, 214, 120)
-local TEXT = Color3.fromRGB(255, 240, 210)
-local SOFT = Color3.fromRGB(200, 210, 225)
+local GOLD = Color3.fromRGB(214, 176, 108)
+local TEXT = Color3.fromRGB(236, 230, 216)
+local SOFT = Color3.fromRGB(150, 156, 166)
 local BRASS = Color3.fromRGB(232, 184, 92)
-local COIN = "rbxassetid://73592926731933" -- assets/ui/BrassCoin.png
+local COIN = Config.UI.Items.Brass -- assets/ui4/Brass.png
 local INVITE_ICON = "rbxassetid://107346900693261" -- assets/ui/InviteIcon.png
 local CODES_ICON = "rbxassetid://102281833423356" -- assets/ui/CodesIcon.png
 
@@ -95,14 +95,15 @@ function KeeperController.Start()
 	bar.Parent = gui
 	local pill = Instance.new("Frame")
 	pill.Size = UDim2.fromOffset(130, 46)
-	pill.BackgroundColor3 = Color3.fromRGB(18, 22, 32)
-	pill.BackgroundTransparency = 0.2
+	pill.BackgroundColor3 = Color3.fromRGB(11, 13, 17)
+	pill.BackgroundTransparency = 0.1
 	local pc = Instance.new("UICorner")
 	pc.CornerRadius = UDim.new(0.5, 0)
 	pc.Parent = pill
 	local ps = Instance.new("UIStroke")
 	ps.Color = BRASS
-	ps.Thickness = 2
+	ps.Thickness = 1
+	ps.Transparency = 0.5
 	ps.Parent = pill
 	-- the brass coin (a lighthouse stamped in brass)
 	local coin = Instance.new("ImageLabel")
@@ -148,24 +149,40 @@ function KeeperController.Start()
 	side.BackgroundTransparency = 1
 	side.AnchorPoint = Vector2.new(1, 0.5)
 	side.Position = UDim2.new(1, -10, 0.47, 0)
-	side.Size = UDim2.fromOffset(104, 236)
+	side.Size = UDim2.fromOffset(104, 84)
 	side.Parent = gui
 	local function iconButton(name: string, image: string, caption: string, y: number): ImageButton
+		-- small flat buttons (the picture icons are gone)
+		local _ = image
 		local b = Instance.new("ImageButton")
 		b.Name = name
-		b.BackgroundTransparency = 1
-		b.Image = image
-		b.Size = UDim2.fromOffset(84, 84)
-		b.Position = UDim2.fromOffset(10, y)
+		b.Image = ""
+		b.AutoButtonColor = true
+		b.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
+		b.BackgroundTransparency = 0.05
+		b.Size = UDim2.fromOffset(92, 36)
+		b.Position = UDim2.fromOffset(12, y)
+		local bcorner = Instance.new("UICorner")
+		bcorner.CornerRadius = UDim.new(0, 6)
+		bcorner.Parent = b
+		local bstroke = Instance.new("UIStroke")
+		bstroke.Color = BRASS
+		bstroke.Transparency = 0.6
+		bstroke.Parent = b
 		b.Parent = side
-		local c = label(b, caption, UDim2.new(1.3, 0, 0, 28), UDim2.new(-0.15, 0, 1, -8), Enum.Font.GothamBlack, 24, Color3.new(1, 1, 1))
+		local c = label(b, caption, UDim2.new(1, 0, 0, 18), UDim2.new(0, 0, 0.5, -9), Enum.Font.GothamBold, 16, Color3.fromRGB(236, 230, 216))
 		c.TextXAlignment = Enum.TextXAlignment.Center
-		c.TextStrokeTransparency = 0
-		c.TextStrokeColor3 = Color3.fromRGB(28, 18, 10)
+		c.TextStrokeTransparency = 1
 		return b
 	end
 	local inviteButton = iconButton("Invite", INVITE_ICON, "Invite", 0)
-	local codesButton = iconButton("Codes", CODES_ICON, "Codes", 122)
+	local codesButton = iconButton("Codes", CODES_ICON, "Codes", 44)
+	-- only in the harbor: on the island the screen stays clear
+	local function sideVisible()
+		side.Visible = ReplicatedStorage:GetAttribute("GameMode") == "Lobby"
+	end
+	ReplicatedStorage:GetAttributeChangedSignal("GameMode"):Connect(sideVisible)
+	sideVisible()
 	inviteButton.Activated:Connect(function()
 		local ok, can = pcall(function()
 			return SocialService:CanSendGameInviteAsync(player)
@@ -205,7 +222,7 @@ function KeeperController.Start()
 	window.Position = UDim2.new(0.5, 0, 0.5, 30)
 	window.Size = UDim2.fromOffset(700, 500)
 	window.BackgroundTransparency = 1
-	UISkin.panel(window)
+	UISkin.panel(window).BackgroundTransparency = 0.02
 	local scale = Instance.new("UIScale")
 	scale.Parent = window
 	window.Parent = shade
@@ -228,7 +245,7 @@ function KeeperController.Start()
 	list.Position = UDim2.fromOffset(18, 132)
 	list.Size = UDim2.new(1, -36, 1, -148)
 	list.ScrollBarThickness = 8
-	list.ScrollBarImageColor3 = Color3.fromRGB(196, 150, 70)
+	list.ScrollBarImageColor3 = Color3.fromRGB(201, 164, 98)
 	list.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	list.CanvasSize = UDim2.new()
 	list.ZIndex = 3
@@ -250,14 +267,14 @@ function KeeperController.Start()
 	local function card(order: number, title: string, titleColor: Color3, blurb: string): Card
 		local f = Instance.new("Frame")
 		f.LayoutOrder = order
-		f.BackgroundColor3 = Color3.fromRGB(16, 24, 38)
+		f.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
 		f.BackgroundTransparency = 0.25
 		f.ZIndex = 3
 		local corner = Instance.new("UICorner")
 		corner.CornerRadius = UDim.new(0, 8)
 		corner.Parent = f
 		local stroke = Instance.new("UIStroke")
-		stroke.Color = Color3.fromRGB(150, 112, 56)
+		stroke.Color = Color3.fromRGB(96, 90, 78)
 		stroke.Thickness = 1.5
 		stroke.Parent = f
 		label(f, title, UDim2.new(1, -20, 0, 24), UDim2.fromOffset(10, 8), Enum.Font.GothamBlack, 21, titleColor)
@@ -502,7 +519,7 @@ function KeeperController.Start()
 	local box = Instance.new("TextBox")
 	box.Size = UDim2.new(1, -48, 0, 54)
 	box.Position = UDim2.fromOffset(24, 92)
-	box.BackgroundColor3 = Color3.fromRGB(14, 20, 32)
+	box.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
 	box.BackgroundTransparency = 0.1
 	box.Font = Enum.Font.GothamBold
 	box.PlaceholderText = "Enter code"
@@ -516,7 +533,7 @@ function KeeperController.Start()
 	boxCorner.CornerRadius = UDim.new(0, 8)
 	boxCorner.Parent = box
 	local boxStroke = Instance.new("UIStroke")
-	boxStroke.Color = Color3.fromRGB(150, 112, 56)
+	boxStroke.Color = Color3.fromRGB(96, 90, 78)
 	boxStroke.Thickness = 1.5
 	boxStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	boxStroke.Parent = box

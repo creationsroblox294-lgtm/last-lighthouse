@@ -72,11 +72,14 @@ local function punch(player: Player)
 	-- 1) creatures
 	local target = EnemyService.FindTarget(root.Position, look, C.PunchRange, C.PunchConeDegrees)
 	if target then
-		target:TakeDamage(C.PunchDamage)
+		-- Iron Knuckles (TraderService) set PunchScale on the player
+		local scale = player:GetAttribute("PunchScale")
+		local damage = C.PunchDamage * (if typeof(scale) == "number" then scale else 1)
+		target:TakeDamage(damage)
 		local troot = target.Parent and target.Parent:FindFirstChild("HumanoidRootPart")
 		local at = if troot and troot:IsA("BasePart") then troot.Position else root.Position + look * 3
 		hitRemote:FireAllClients(at, "Creature", target.Parent)
-		confirmRemote:FireClient(player, at, target.Parent, C.PunchDamage, target.Health <= 0, "Punch")
+		confirmRemote:FireClient(player, at, target.Parent, damage, target.Health <= 0, "Punch")
 		return
 	end
 	-- 2) the Hollow (punching it is as good as a harpoon hit, but you have to be close)

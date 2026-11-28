@@ -22,7 +22,7 @@ local player = Players.LocalPlayer
 local M = Config.Minimap
 local UI = Config.UI
 local UISkin = require(script.Parent:WaitForChild("UISkin"))
-local CREAM = Color3.fromRGB(255, 240, 210)
+local CREAM = Color3.fromRGB(236, 230, 216)
 local GOLD = Color3.fromRGB(255, 204, 92)
 local INK = Color3.fromRGB(24, 28, 36)
 local YOU = Color3.fromRGB(255, 255, 255)
@@ -134,9 +134,8 @@ function MinimapController.Start()
 	local miniSize = if touchOnly then 108 else 150
 	-- the brass porthole frame is drawn around the map disc; its opening matches the disc
 	local hole = UI.PortholeHole
-	local portW = miniSize / (2 * hole[3])
-	local portH = portW * 439 / 456
-	local ext = math.ceil(portW * hole[1] - miniSize / 2) -- how far the brass reaches past the disc
+	local _ = hole
+	local ext = 6 -- room for the ring around the disc
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "MinimapGui"
@@ -168,13 +167,24 @@ function MinimapController.Start()
 	disc.Parent = mini
 	local port = Instance.new("ImageLabel")
 	port.Name = "Porthole"
+	-- (a plain hairline ring now, not the brass porthole picture)
 	port.BackgroundTransparency = 1
-	port.Image = UI.Porthole
-	port.AnchorPoint = Vector2.new(hole[1], hole[2])
+	port.Image = ""
+	port.AnchorPoint = Vector2.new(0.5, 0.5)
 	port.Position = UDim2.fromScale(0.5, 0.5)
-	port.Size = UDim2.fromOffset(portW, portH)
+	port.Size = UDim2.new(1, 6, 1, 6)
 	port.ZIndex = 9
+	corner(port, UDim.new(1, 0))
+	local ring = Instance.new("UIStroke")
+	ring.Color = Color3.fromRGB(201, 164, 98)
+	ring.Transparency = 0.45
+	ring.Thickness = 1.5
+	ring.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	ring.Parent = port
 	port.Parent = mini
+	-- the map picture is a bright render: mute it to sit with the world
+	disc.ImageColor3 = Color3.fromRGB(122, 132, 128)
+	disc.BackgroundColor3 = Color3.fromRGB(16, 30, 36)
 
 	local miniMates = Instance.new("Folder")
 	miniMates.Parent = mini

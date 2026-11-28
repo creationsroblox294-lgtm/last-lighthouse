@@ -33,10 +33,15 @@ local storageState: Configuration
 local storage: { [string]: number } = {}
 local packs: { [Player]: { [string]: number } } = {}
 local lastKind: { [Player]: string } = {}
-local PACK_KINDS = { "Wood", "Scrap", "Oil", "Fish", "RawFish", "WhaleOil" }
+local PACK_KINDS = { "Wood", "Scrap", "Oil", "Fish", "RawFish", "WhaleOil", "Ore", "Crystal" }
 local lastDrop: { [Player]: number } = {}
 local itemsFolder: Folder
 local rng = Random.new()
+
+-- defined further down
+local takeFromPack: (player: Player, kind: string, amount: number) -> number
+local refreshPack: (player: Player) -> ()
+local roomIn: (player: Player) -> number
 
 local ITEM_LOOK: { [string]: { size: Vector3, color: Color3, material: Enum.Material, label: string } } = {
 	Wood = { size = Vector3.new(1.2, 1.2, 4), color = Color3.fromRGB(125, 92, 62), material = Enum.Material.Wood, label = "Wood" },
@@ -45,6 +50,8 @@ local ITEM_LOOK: { [string]: { size: Vector3, color: Color3, material: Enum.Mate
 	Fish = { size = Vector3.new(0.8, 0.8, 2), color = Color3.fromRGB(196, 120, 58), material = Enum.Material.SmoothPlastic, label = "Cooked fish" },
 	RawFish = { size = Vector3.new(0.7, 0.8, 2), color = Color3.fromRGB(150, 170, 182), material = Enum.Material.SmoothPlastic, label = "Raw fish" },
 	WhaleOil = { size = Vector3.new(2, 2.6, 2), color = Color3.fromRGB(230, 200, 90), material = Enum.Material.Neon, label = "Whale oil" },
+	Ore = { size = Vector3.new(1.6, 1.2, 1.4), color = Color3.fromRGB(120, 96, 84), material = Enum.Material.Slate, label = "Iron ore" },
+	Crystal = { size = Vector3.new(0.8, 1.8, 0.8), color = Color3.fromRGB(110, 235, 225), material = Enum.Material.Glass, label = "Cave crystal" },
 }
 
 local function publishStorage()
@@ -107,7 +114,8 @@ for _, perk in Config.Keeper.Perks :: { any } do
 end
 local function packSize(player: Player): number
 	local tier = player:GetAttribute("Own_DeepPockets")
-	return R.BackpackSize + (if typeof(tier) == "number" then tier * POCKETS_PER_TIER else 0)
+	local extra = player:GetAttribute("PackBonus") -- the trader's Canvas Satchel
+	return R.BackpackSize + (if typeof(tier) == "number" then tier * POCKETS_PER_TIER else 0) + (if typeof(extra) == "number" then extra else 0)
 end
 
 -- The kind the player picked up last, or any kind they have (nil when the backpack is empty)
@@ -131,6 +139,21 @@ end
 
 function ResourceService.Count(player: Player, kind: string): number
 	return packOf(player)[kind] or 0
+end
+
+-- Take up to `amount` of a kind out of a player's backpack; returns how many were taken
+function ResourceService.TakeFromPack(player: Player, kind: string, amount: number): number
+	return takeFromPack(player, kind, amount)
+end
+
+-- Recompute a player's backpack size and walk speed (after a trade changes a bonus)
+function ResourceService.Refresh(player: Player)
+	refreshPack(player)
+end
+
+-- Room left in a player's backpack
+function ResourceService.Room(player: Player): number
+	return roomIn(player)
 end
 
 function ResourceService.IsFull(player: Player): boolean
@@ -208,7 +231,8 @@ local function updatePack(player: Player)
 	local humanoid = humanoidOf(player)
 	if humanoid then
 		local load = math.clamp(total / packSize(player), 0, 1)
-		Movement.SetBase(humanoid, R.WalkSpeed - (R.WalkSpeed - R.CarryWalkSpeed) * load)
+		local boots = player:GetAttribute("SpeedBonus") -- the trader's Hobnail Boots
+		Movement.SetBase(humanoid, (R.WalkSpeed - (R.WalkSpeed - R.CarryWalkSpeed) * load) * (1 + (if typeof(boots) == "number" then boots else 0)))
 	end
 end
 
@@ -260,6 +284,12 @@ pickUp = function(player: Player, part: BasePart)
 	if add(player, kind, 1, part.Position) then
 		part:Destroy()
 	end
+end
+
+takeFromPack = take
+refreshPack = updatePack
+roomIn = function(player: Player): number
+	return packSize(player) - packTotal(player)
 end
 
 -- Give the player a fresh item (from a tree, pool or storage)

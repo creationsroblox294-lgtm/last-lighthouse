@@ -240,7 +240,7 @@ Config.Fish = {
 }
 
 Config.Resources = {
-	Kinds = { "Wood", "Scrap", "Oil", "Fish" },
+	Kinds = { "Wood", "Scrap", "Oil", "Fish", "Ore", "Crystal" }, -- ore and crystal come from the Scar (Config.Cave)
 	StartStorage = { Wood = 6, Scrap = 2, Oil = 1, Fish = 1 },
 	WreckagePerDawn = { Scrap = 3, Oil = 2, Wood = 3 },
 	MaxGroundItems = 30,
@@ -349,6 +349,103 @@ Config.Forage = {
 }
 
 ---------------------------------------------------------------------------
+-- The trader (TraderService): Maren, a salvager camped by the lighthouse door. She is always
+-- there. You pay in materials, out of your backpack first and then the crew's storage. Her
+-- stock comes in tiers: each arrives after a given storm, and the later tiers also need the
+-- lampwright (Config.Quest), so the story has to move for the shop to grow.
+--   Personal  yours for the run (player attribute Trade_<Id>)
+--   Crew      for everyone (SharedState "Trader" attribute <Id>)
+--   Use       used on the spot (a salve)
+--   Swap      materials for other materials
+---------------------------------------------------------------------------
+Config.Trader = {
+	UseRange = 14,
+	TierStorms = { 1, 3, 6, 10, 14 }, -- the storm each tier of stock arrives with
+	TierNames = { "Salvage", "Dry goods", "Ironwork", "Lampwright's bench", "Deep stock" },
+	-- the highest tier she can sell at each point of the quest
+	TierCap = { Start = 2, Rescued = 4, Tempered = 5 },
+	Items = {
+		-- tier 1
+		{ Id = "Salve", Name = "Tar Salve", Tier = 1, Kind = "Use", Cost = { Fish = 1, Wood = 1 },
+			Blurb = "Stinks, stings, works. Closes your wounds over ten seconds.", Heal = 60, HealSeconds = 10 },
+		{ Id = "SwapOil", Name = "Lamp Oil", Tier = 1, Kind = "Swap", Cost = { Wood = 4 }, Gives = { Oil = 1 },
+			Blurb = "One tin of oil for four lengths of wood. She burns the wood." },
+		{ Id = "Boots", Name = "Hobnail Boots", Tier = 1, Kind = "Personal", Cost = { Scrap = 2, Wood = 2 },
+			Blurb = "Iron-shod soles. You walk and run 8% faster, loaded or not.", Speed = 0.08 },
+		-- tier 2
+		{ Id = "Bullseye", Name = "Bullseye Lantern", Tier = 2, Kind = "Personal", Cost = { Scrap = 2, Oil = 1 },
+			Blurb = "A lens on your lantern. It throws light twice as far into the dark." },
+		{ Id = "Satchel", Name = "Canvas Satchel", Tier = 2, Kind = "Personal", Cost = { Wood = 4, Fish = 2 },
+			Blurb = "A second bag across the shoulder. Carry 5 more.", Pack = 5 },
+		{ Id = "Shutters", Name = "Storm Shutters", Tier = 2, Kind = "Crew", Cost = { Wood = 8, Scrap = 3 },
+			Blurb = "Oak over every window. The tower's floors take a fifth less damage.", FloorDamage = 0.8 },
+		{ Id = "SwapScrap", Name = "Bent Nails and Hoops", Tier = 2, Kind = "Swap", Cost = { Fish = 2 }, Gives = { Scrap = 1 },
+			Blurb = "She is hungry. Two cooked fish buy a handful of scrap iron." },
+		-- tier 3 (needs the lampwright)
+		{ Id = "Tank", Name = "Riveted Tank", Tier = 3, Kind = "Crew", Cost = { Scrap = 6, Ore = 3 },
+			Blurb = "Tobias rivets a second chamber onto the lamp's tank. It holds a quarter more fuel.", MaxFuel = 25 },
+		{ Id = "Wraps", Name = "Iron Knuckles", Tier = 3, Kind = "Personal", Cost = { Ore = 2, Scrap = 1 },
+			Blurb = "Rough iron across the fist. Punches hit half again as hard.", Punch = 1.5 },
+		{ Id = "Flask", Name = "Bitter Tonic", Tier = 3, Kind = "Personal", Cost = { Fish = 3, Oil = 1 },
+			Blurb = "Tastes of kelp and regret. You catch your breath a third faster.", Stamina = 1.35 },
+		-- tier 4
+		{ Id = "Wick", Name = "Crystal Wick", Tier = 4, Kind = "Crew", Cost = { Crystal = 2, Oil = 3 },
+			Blurb = "A wick threaded with cave crystal burns slow and white. The lamp uses 15% less fuel.", Drain = 0.85 },
+		{ Id = "Greatcoat", Name = "Keeper's Greatcoat", Tier = 4, Kind = "Personal", Cost = { Ore = 3, Scrap = 4, Fish = 2 },
+			Blurb = "The old keeper's coat, patched with leather. +25 health.", Health = 25 },
+		-- tier 5 (needs the tempered lens)
+		{ Id = "Charge", Name = "Lumen Charge", Tier = 5, Kind = "Crew", Cost = { Crystal = 4, Ore = 4 },
+			Blurb = "Crystal dust in the burner. The beam burns creatures 30% harder.", Beam = 1.3 },
+		{ Id = "SwapWhale", Name = "Whale Oil", Tier = 5, Kind = "Swap", Cost = { Crystal = 2, Fish = 4 }, Gives = { WhaleOil = 1 },
+			Blurb = "The last cask she has. One measure fills more than half the lamp." },
+	},
+}
+
+---------------------------------------------------------------------------
+-- The quest (QuestService): "The Lampwright". Maren's brother Tobias, the last man who knows
+-- how the lamp works, went into the Scar for crystal and never came back. The crew has to
+-- find him, dig him out and bring him home: until they do, the trader's better stock stays
+-- locked, and from storm BurnerFailsAtStorm the cracked burner wastes fuel.
+-- Then he asks for crystal from the grotto to temper the lens.
+---------------------------------------------------------------------------
+Config.Quest = {
+	Name = "The Lampwright",
+	BurnerFailsAtStorm = 5, -- from this storm on, an unrepaired burner drains fuel faster
+	BurnerDrain = 1.5,
+	CrystalsNeeded = 3,
+	TemperedRadius = 8, -- studs added to the light's safe circle once the lens is tempered
+	Brass = { Rescued = 60, Tempered = 90 }, -- paid to everyone in the crew
+	Stages = { -- shown in the tracker (QuestController)
+		"Speak to the trader camped by the lighthouse door.",
+		"Find the Scar, the ravine in the eastern hills.",
+		"Go down into the Scar and search the cave.",
+		"Someone is knocking behind the rockfall. Clear it.",
+		"Tobias is too weak to walk. Give him a cooked fish.",
+		"Tobias has gone ahead. Meet him at the trader's camp.",
+		"Bring Tobias crystals from the grotto under the Scar.",
+		"The light is whole. Keep it burning.",
+	},
+	Camp = Vector3.new(30, 13, 196), -- the trader's camp (markers point here)
+	Alcove = Vector3.new(300, -11, 270), -- where Tobias is trapped
+	Grotto = Vector3.new(311, -26, 324), -- the crystal grotto
+	ScarMouth = Vector3.new(430, 11, 214), -- stage 2 ends within ScarRadius of here
+	ScarRadius = 34,
+	Collapse = Vector3.new(326, -12, 273), -- stage 3 ends within CollapseRadius of here
+	CollapseRadius = 17,
+}
+
+-- The Scar and its cave (tools/BuildRavine.luau carves it, tools/BuildCampAndCave.luau dresses it).
+-- Ore and crystal nodes are models in Map.Cave.Nodes with a "Node" attribute.
+Config.Cave = {
+	MineSeconds = { Ore = 1.4, Crystal = 2.2 }, -- hold time
+	-- anywhere inside this box and under the sky-line counts as "in the cave" (it gets dark)
+	DarkMin = Vector3.new(286, -40, 240),
+	DarkMax = Vector3.new(371, 1, 346),
+	LanternRange = { 24, 44 }, -- your lantern: plain, and with the Bullseye lens
+	LanternBrightness = { 1.3, 1.9 },
+}
+
+---------------------------------------------------------------------------
 -- Players and progress
 ---------------------------------------------------------------------------
 Config.Player = {
@@ -381,6 +478,7 @@ Config.Keeper = {
 		Repair = 1, -- each repair swing that fixes something (RepairCapPerRun at most)
 		RepairCapPerRun = 40,
 		Craft = 5, -- each thing crafted at the crafting table
+		Trade = 3, -- each trade with Maren (swaps don't count)
 		RunWon = 250, -- keeping the light burning through every storm
 		DailyBonus = 50, -- the first storm you survive each day (UTC)
 	},
@@ -430,56 +528,65 @@ Config.Keeper = {
 -- Look of each phase (client FogController)
 ---------------------------------------------------------------------------
 Config.PhaseLook = {
+	-- A cold, overcast afternoon: long shadows, grey haze off the sea. Nothing here should look
+	-- like a toy: the brighter it is, the less the dark frightens.
 	Calm = {
-		ClockTime = 13,
-		Brightness = 3.4,
-		Exposure = 0.35,
-		Ambient = Color3.fromRGB(150, 155, 160),
-		FogDensity = 0.12, -- the island is big: keep the tower visible from the shore
-		FogHaze = 0.15,
-		FogColor = Color3.fromRGB(215, 225, 232),
+		ClockTime = 15.6,
+		Brightness = 2.4,
+		Exposure = 0,
+		Ambient = Color3.fromRGB(104, 104, 98),
+		FogDensity = 0.3,
+		FogHaze = 1.4,
+		FogColor = Color3.fromRGB(170, 182, 192),
 	},
 	Warning = {
-		ClockTime = 16.5,
-		Brightness = 1.6,
-		Ambient = Color3.fromRGB(90, 92, 105),
-		FogDensity = 0.42,
-		FogHaze = 2,
-		FogColor = Color3.fromRGB(160, 165, 175),
+		ClockTime = 17.2,
+		Brightness = 1.2,
+		Ambient = Color3.fromRGB(66, 68, 76),
+		FogDensity = 0.46,
+		FogHaze = 2.6,
+		FogColor = Color3.fromRGB(128, 134, 146),
 	},
 	Storm = {
-		ClockTime = 18.4,
-		Brightness = 0.6,
-		Ambient = Color3.fromRGB(40, 45, 60),
-		FogDensity = 0.62,
-		FogHaze = 6,
-		FogColor = Color3.fromRGB(70, 80, 95),
+		ClockTime = 18.6,
+		Brightness = 0.4,
+		Ambient = Color3.fromRGB(26, 30, 40),
+		FogDensity = 0.66,
+		FogHaze = 7,
+		FogColor = Color3.fromRGB(54, 62, 76),
 	},
 	Dawn = {
-		ClockTime = 7.4,
-		Brightness = 2.6,
-		Exposure = 0.25,
-		Ambient = Color3.fromRGB(150, 135, 125),
-		FogDensity = 0.18,
-		FogHaze = 0.8,
-		FogColor = Color3.fromRGB(230, 190, 160),
+		ClockTime = 7.1,
+		Brightness = 1.9,
+		Exposure = 0.1,
+		Ambient = Color3.fromRGB(112, 100, 94),
+		FogDensity = 0.34,
+		FogHaze = 1.8,
+		FogColor = Color3.fromRGB(206, 178, 158),
 	},
 	Won = {
-		ClockTime = 13,
-		Brightness = 3.4,
-		Exposure = 0.35,
-		Ambient = Color3.fromRGB(150, 155, 160),
-		FogDensity = 0.14,
-		FogHaze = 0,
-		FogColor = Color3.fromRGB(210, 215, 220),
+		ClockTime = 9.5,
+		Brightness = 2.8,
+		Exposure = 0.15,
+		Ambient = Color3.fromRGB(120, 120, 114),
+		FogDensity = 0.2,
+		FogHaze = 0.4,
+		FogColor = Color3.fromRGB(196, 204, 212),
 	},
 	Lost = {
-		ClockTime = 19,
-		Brightness = 0.3,
-		Ambient = Color3.fromRGB(30, 30, 40),
+		ClockTime = 19.4,
+		Brightness = 0.2,
+		Ambient = Color3.fromRGB(18, 18, 26),
 		FogDensity = 0.8,
 		FogHaze = 8,
-		FogColor = Color3.fromRGB(50, 55, 65),
+		FogColor = Color3.fromRGB(40, 44, 54),
+	},
+	-- under the island (FogController.SetCave): no sky light at all, only what you carry
+	Cave = {
+		Ambient = Color3.fromRGB(5, 6, 8),
+		FogDensity = 0.18,
+		FogHaze = 0,
+		FogColor = Color3.fromRGB(8, 9, 12),
 	},
 }
 
@@ -521,16 +628,20 @@ Config.UI = {
 	BannerSlice = { 100, 40, 924, 91 }, -- of a 1024 x 131 image
 	EmblemVictory = "rbxassetid://94087578494116",
 	EmblemDefeat = "rbxassetid://74640245521908",
+	-- flat item icons (assets/ui4, drawn by assets/ui4/make.py)
 	Items = {
-		Wood = "rbxassetid://91980494978443",
-		Scrap = "rbxassetid://119798328808768",
-		Oil = "rbxassetid://135453853959089",
-		Fish = "rbxassetid://118894650245855", -- cooked (what storage holds)
-		RawFish = "rbxassetid://123642110513542",
-		CookedFish = "rbxassetid://118894650245855",
-		Backpack = "rbxassetid://89951699771553",
-		WhaleOil = "rbxassetid://82152139673138",
-		LampFlame = "rbxassetid://105301563620009",
+		Wood = "rbxassetid://125708938086394",
+		Scrap = "rbxassetid://77007040651656",
+		Oil = "rbxassetid://101406889896894",
+		Fish = "rbxassetid://123631959693405", -- cooked (what storage holds)
+		RawFish = "rbxassetid://83000863005076",
+		CookedFish = "rbxassetid://123631959693405",
+		Backpack = "rbxassetid://109686615435865",
+		WhaleOil = "rbxassetid://95600587886937",
+		LampFlame = "rbxassetid://137729564200898",
+		Ore = "rbxassetid://130231124964877",
+		Crystal = "rbxassetid://87773546459461",
+		Brass = "rbxassetid://97702000820431",
 	},
 	Tiers = {
 		Blessed = "rbxassetid://96520154830014",

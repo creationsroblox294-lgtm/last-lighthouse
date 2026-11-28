@@ -723,7 +723,7 @@ local function tick(dt: number)
 			continue
 		end
 		if LightService.IsInBeam(pos) then
-			e.humanoid:TakeDamage(Config.Light.BeamDamagePerSecond * dt)
+			e.humanoid:TakeDamage(Config.Light.BeamDamagePerSecond * LightService.BeamMultiplier() * dt)
 			e.stunnedUntil = t + Config.Light.BeamStunSeconds
 		end
 		if t < e.stunnedUntil then

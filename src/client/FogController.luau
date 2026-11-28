@@ -15,6 +15,8 @@ local FogController = {}
 
 local activeTweens: { Tween } = {}
 local held = false -- the intro cutscene drives the look while it plays
+local inCave = false -- under the island: no sky light (SetCave)
+local ENV_DIFFUSE, ENV_SPECULAR = 0.4, 0.6 -- sky light on the surface (tools/RealismPass.luau)
 
 local function getAtmosphere(): Atmosphere
 	local existing = Lighting:FindFirstChildOfClass("Atmosphere")
@@ -26,7 +28,7 @@ local function getAtmosphere(): Atmosphere
 	return atmosphere
 end
 
-local function apply(phase: string, instant: boolean)
+local function apply(phase: string, instant: boolean, overrideSeconds: number?)
 	local look = (Config.PhaseLook :: any)[phase]
 	if phase == "Storm" then
 		local id = StormState.get():GetAttribute("StormType")
@@ -38,13 +40,26 @@ local function apply(phase: string, instant: boolean)
 	if not look or held then
 		return
 	end
+	if inCave then
+		-- the sky's clock keeps running above; down here only the dark and the fog change
+		local c = Config.PhaseLook.Cave
+		look = {
+			ClockTime = look.ClockTime,
+			Brightness = look.Brightness,
+			Exposure = look.Exposure,
+			Ambient = c.Ambient,
+			FogDensity = c.FogDensity,
+			FogHaze = c.FogHaze,
+			FogColor = c.FogColor,
+		}
+	end
 
 	for _, tween in activeTweens do
 		tween:Cancel()
 	end
 	table.clear(activeTweens)
 
-	local seconds = if instant then 0 else ((Config.LookTweenSeconds :: any)[phase] or 5)
+	local seconds = if instant then 0 else (overrideSeconds or (Config.LookTweenSeconds :: any)[phase] or 5)
 	local info = TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
 
 	-- The clock only ever runs forwards: at dawn it rolls on through the rest of the night to
@@ -76,6 +91,8 @@ local function apply(phase: string, instant: boolean)
 		Ambient = look.Ambient,
 		OutdoorAmbient = look.Ambient,
 		ExposureCompensation = look.Exposure or 0,
+		EnvironmentDiffuseScale = if inCave then 0 else ENV_DIFFUSE,
+		EnvironmentSpecularScale = if inCave then 0 else ENV_SPECULAR,
 	}
 
 	local atmosphereGoal: { [string]: any } = {
@@ -109,6 +126,19 @@ function FogController.Hold(on: boolean)
 	else
 		apply(current(), true)
 	end
+end
+
+-- Going underground (QuestController calls this as you cross into the cave and back out)
+function FogController.SetCave(on: boolean)
+	if on == inCave then
+		return
+	end
+	inCave = on
+	apply(current(), false, 1.6)
+end
+
+function FogController.InCave(): boolean
+	return inCave
 end
 
 function FogController.Start()

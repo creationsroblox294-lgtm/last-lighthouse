@@ -17,7 +17,7 @@ local L = Config.Light
 local LightController = {}
 
 local SEGMENTS = 48
-local WALL_HEIGHT = 70
+local WALL_HEIGHT = 7 -- a low shimmer along the ground (a tall wall of light washed the whole view yellow)
 local WARM = Color3.fromRGB(255, 214, 130)
 local LOW = Color3.fromRGB(255, 110, 70)
 
@@ -68,10 +68,10 @@ function LightController.Start()
 				p.Transparency = 1
 			else
 				local a = (i - 0.5) / SEGMENTS * math.pi * 2
-				local pos = Vector3.new(center.X + math.cos(a) * radius, WALL_HEIGHT / 2 - 5, center.Z + math.sin(a) * radius)
+				local pos = Vector3.new(center.X + math.cos(a) * radius, center.Y + WALL_HEIGHT / 2 - 2, center.Z + math.sin(a) * radius)
 				p.Size = Vector3.new(segLength, WALL_HEIGHT, 0.2)
 				p.CFrame = CFrame.lookAt(pos, Vector3.new(center.X, pos.Y, center.Z))
-				p.Transparency = 0.88
+				p.Transparency = 0.9
 				p.Color = color
 			end
 		end

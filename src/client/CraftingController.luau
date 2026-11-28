@@ -24,9 +24,9 @@ local CraftingController = {}
 
 local player = Players.LocalPlayer
 local K = Config.Crafting
-local GOLD = Color3.fromRGB(255, 214, 120)
-local TEXT = Color3.fromRGB(255, 240, 210)
-local SOFT = Color3.fromRGB(200, 210, 225)
+local GOLD = Color3.fromRGB(214, 176, 108)
+local TEXT = Color3.fromRGB(236, 230, 216)
+local SOFT = Color3.fromRGB(150, 156, 166)
 local KINDS = { "Wood", "Scrap", "Oil", "Fish" }
 
 type Card = { recipe: any, frame: Frame, button: TextButton, cost: TextLabel, stamp: TextLabel, usable: boolean }
@@ -94,7 +94,7 @@ function CraftingController.Start()
 	window.Position = UDim2.fromScale(0.5, 0.5)
 	window.Size = UDim2.fromOffset(640, 460)
 	window.BackgroundTransparency = 1
-	UISkin.panel(window)
+	UISkin.panel(window).BackgroundTransparency = 0.02
 	local scale = Instance.new("UIScale")
 	scale.Parent = window
 	window.Parent = gui
@@ -112,7 +112,7 @@ function CraftingController.Start()
 	list.Position = UDim2.fromOffset(18, 84)
 	list.Size = UDim2.new(1, -36, 1, -100)
 	list.ScrollBarThickness = 8
-	list.ScrollBarImageColor3 = Color3.fromRGB(196, 150, 70)
+	list.ScrollBarImageColor3 = Color3.fromRGB(201, 164, 98)
 	list.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	list.CanvasSize = UDim2.new()
 	list.ZIndex = 3
@@ -128,14 +128,14 @@ function CraftingController.Start()
 		local f = Instance.new("Frame")
 		f.Name = r.Id
 		f.LayoutOrder = i
-		f.BackgroundColor3 = Color3.fromRGB(16, 24, 38)
+		f.BackgroundColor3 = Color3.fromRGB(24, 27, 34)
 		f.BackgroundTransparency = 0.25
 		f.ZIndex = 3
 		local corner = Instance.new("UICorner")
 		corner.CornerRadius = UDim.new(0, 8)
 		corner.Parent = f
 		local stroke = Instance.new("UIStroke")
-		stroke.Color = Color3.fromRGB(150, 112, 56)
+		stroke.Color = Color3.fromRGB(96, 90, 78)
 		stroke.Thickness = 1.5
 		stroke.Parent = f
 		label(f, r.Name, UDim2.new(1, -20, 0, 24), UDim2.fromOffset(10, 8), Enum.Font.GothamBlack, 21, GOLD)

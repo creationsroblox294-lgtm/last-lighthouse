@@ -224,7 +224,9 @@ local function applyCoat(player: Player, profile: Profile)
 	if not humanoid or humanoid.Health <= 0 then
 		return
 	end
-	local want = 100 + tierOf(profile, "ThickCoat") * perks.ThickCoat.PerTier
+	-- (the trader's Greatcoat adds HealthBonus for the run)
+	local extra = player:GetAttribute("HealthBonus")
+	local want = 100 + tierOf(profile, "ThickCoat") * perks.ThickCoat.PerTier + (if typeof(extra) == "number" then extra else 0)
 	if humanoid.MaxHealth ~= want then
 		local frac = humanoid.Health / humanoid.MaxHealth
 		humanoid.MaxHealth = want
@@ -301,6 +303,12 @@ local function onReward(player: Player, kind: string)
 		KeeperService.Award(player, E.Kill, "Creature down")
 	elseif kind == "Craft" then
 		KeeperService.Award(player, E.Craft, "Crafted")
+	elseif kind == "Trade" then
+		KeeperService.Award(player, E.Trade, "Trade")
+	elseif kind == "Rescued" then
+		KeeperService.Award(player, Config.Quest.Brass.Rescued, "Tobias is safe")
+	elseif kind == "Tempered" then
+		KeeperService.Award(player, Config.Quest.Brass.Tempered, "The lens is tempered")
 	elseif kind == "Repair" then
 		local n = (repairsThisRun[player] or 0) + 1
 		repairsThisRun[player] = n
