@@ -542,18 +542,18 @@ Config.PhaseLook = {
 	Warning = {
 		ClockTime = 17.2,
 		Brightness = 1.2,
-		Ambient = Color3.fromRGB(66, 68, 76),
+		Ambient = Color3.fromRGB(84, 88, 98),
 		FogDensity = 0.46,
 		FogHaze = 2.6,
 		FogColor = Color3.fromRGB(128, 134, 146),
 	},
 	Storm = {
-		ClockTime = 18.6,
-		Brightness = 0.4,
-		Ambient = Color3.fromRGB(26, 30, 40),
-		FogDensity = 0.66,
-		FogHaze = 7,
-		FogColor = Color3.fromRGB(54, 62, 76),
+		ClockTime = 18.2,
+		Brightness = 0.6,
+		Ambient = Color3.fromRGB(62, 68, 84), -- dark, but you can still read the ground at your feet
+		FogDensity = 0.6,
+		FogHaze = 5.5,
+		FogColor = Color3.fromRGB(62, 70, 86),
 	},
 	Dawn = {
 		ClockTime = 7.1,
@@ -597,6 +597,18 @@ Config.LookTweenSeconds = { -- long, eased changes so the sky rolls in and clear
 	Dawn = 9,
 	Won = 6,
 	Lost = 3,
+}
+
+-- The 30 storm types each have their own look (StormTypes.Look), painted for the old, brighter
+-- island. FogController pulls them toward the realistic palette with these: the storm keeps
+-- its colour and its moment, but the night stays a night.
+Config.StormLookGrounding = {
+	Brightness = 0.74,
+	AmbientValue = 0.66,
+	AmbientSaturation = 0.62,
+	FogSaturation = 0.7,
+	FogValue = 0.82,
+	Blessed = 0.5, -- blessed storms keep half of their original brightness boost
 }
 
 -- UI art (ForgeGUI pieces cut out by tools/forge_cutout.py, see assets/ui). Slice rects are

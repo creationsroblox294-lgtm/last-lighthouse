@@ -32,9 +32,26 @@ local function apply(phase: string, instant: boolean, overrideSeconds: number?)
 	local look = (Config.PhaseLook :: any)[phase]
 	if phase == "Storm" then
 		local id = StormState.get():GetAttribute("StormType")
-		local custom = StormTypes.Get(if typeof(id) == "string" then id else nil).Look
+		local storm = StormTypes.Get(if typeof(id) == "string" then id else nil)
+		local custom = storm.Look
 		if custom then
-			look = custom
+			-- ground the stylised storm look in the realistic palette (Config.StormLookGrounding)
+			local g = Config.StormLookGrounding
+			local keep = if storm.Tier == "Blessed" then g.Blessed else 0
+			local function mix(scale: number): number
+				return scale + (1 - scale) * keep
+			end
+			local ah, as, av = custom.Ambient:ToHSV()
+			local fh, fs, fv = custom.FogColor:ToHSV()
+			look = {
+				ClockTime = custom.ClockTime,
+				Brightness = custom.Brightness * mix(g.Brightness),
+				Exposure = custom.Exposure,
+				Ambient = Color3.fromHSV(ah, as * mix(g.AmbientSaturation), av * mix(g.AmbientValue)),
+				FogDensity = custom.FogDensity,
+				FogHaze = custom.FogHaze,
+				FogColor = Color3.fromHSV(fh, fs * mix(g.FogSaturation), fv * mix(g.FogValue)),
+			}
 		end
 	end
 	if not look or held then

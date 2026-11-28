@@ -461,3 +461,36 @@ When your punch or harpoon lands, the server sends `HitConfirm` to you only, and
 
 ### Boats 5 and 6
 `tools/AddBoats56.luau` adds two more boats moored stern-to off the T-head at the end of the dock (bows to sea, so they row straight out clear of Boats 1–4). It clones Boat1/Boat3 and rebuilds the gangplank, exit point, sign and mooring for the T-head. Run it after `BuildLobby` and `BuildLobbyBoards`; it replaces Boat5/6 if they exist. Nothing in code needs changing: LobbyService and LobbyController use every boat in `Lobby.Boats`.
+
+## The trader (Maren)
+- Always at her camp by the lighthouse door (`Map.TraderCamp`, built by `tools/BuildCampAndCave.luau`). `TraderService` + `TraderController`; stock and prices in `Config.Trader`.
+- You pay in materials: your backpack first, then the crew's storage. Stock comes in five tiers. A tier arrives with a storm (`TierStorms = 1, 3, 6, 10, 14`) **and** needs the quest: tiers 3–4 need Tobias rescued, tier 5 needs the lens tempered (`TierCap`).
+- The window shows everything you have (backpack, crew storage, gear) on the left; her stock with a material icon per cost on the right; a second tab lists the crafting table's recipes and materials.
+- Items: Tar Salve, Hobnail Boots (+8% speed), Bullseye Lantern, Canvas Satchel (+5 pack), Storm Shutters (floors −20% damage), Riveted Tank (+25 fuel), Iron Knuckles (punch ×1.5), Bitter Tonic (stamina ×1.35), Crystal Wick (−15% fuel use), Keeper's Greatcoat (+25 health), Lumen Charge (beam ×1.3), and swaps (wood→oil, fish→scrap, crystal+fish→whale oil). Everything lasts for the run.
+- New materials: **Ore** and **Crystal** (backpack + storage kinds), mined in the Scar.
+
+## The quest: The Lampwright
+`QuestService` + `QuestController`, text in `Config.Quest`. Maren's brother Tobias, the last man who understands the lamp, is trapped in the Scar.
+1. Speak to Maren (everyone gets a lantern) 2. find the Scar 3. search the cave 4. clear the rockfall (Heave each boulder) 5. give Tobias a cooked fish 6. meet him at the camp 7. bring him 3 crystals from the grotto 8. done.
+- Gates: the trader's upper tiers; from storm 5 an unrepaired burner drains fuel ×1.5 (`BurnerFailsAtStorm`); the grotto opens only once Tobias is home. Rewards: Brass for the crew, +8 studs of safe light when the lens is tempered.
+- Doing a later step early skips ahead. Studio: set workspace attribute `DebugQuestStage` (number) to jump forward.
+- Dialogue is a strip at the bottom of the screen (`Dialogue` remote); the tracker sits under the storage panel; a marker in the world shows the way.
+
+## The Scar and the cave
+- `tools/BuildRavine.luau` carves the ravine (mouth at 432, 214 on the eastern ridge) and the cave under it by editing terrain voxels: the Collapse chamber, Tobias's alcove, the old camp, and the crystal grotto with its pool.
+- `tools/BuildCampAndCave.luau` dresses it: rockfall, grotto gate, 9 ore + 6 crystal nodes (`Map.Cave.Nodes`, refill every dawn), stalactites, Tobias's cache, cairns from the camp to the ravine.
+- Underground the sky's light is switched off (`FogController.SetCave`, `Config.PhaseLook.Cave`, box in `Config.Cave`) and the rain stops: you see by your lantern.
+
+## Realism pass
+- `assets/nature` (`LastLighthouse_Nature.blend`): pines, oaks, a dead snag, bush, rocks, log, crystal, ore node, stalactite and the cloaked trader, all made in Blender. Foliage is alpha cards rendered from modelled boughs (`PineBough.png`, `LeafBranch.png`). Templates live in `ReplicatedStorage.Assets.Nature`.
+- `tools/RealismPass.luau` swapped every blocky tree, bush, rock, log and flower for those meshes (the `Trunk` part stays as an invisible collider; `Leaves` is still the foliage part's name), and retuned terrain colours, water, clouds, shadows and colour grading. Bark, rock, driftwood and sailcloth are AI-generated PBR MaterialVariants (`MaterialService.AssistantMaterials`).
+- `Config.PhaseLook` is now an overcast afternoon / dusk / storm night; `Config.StormLookGrounding` pulls the 30 storm looks toward that palette (they keep their colour, the night stays dark).
+- The safe circle is a low shimmer along the ground instead of a 70-stud wall of light.
+- Not redone yet: the minimap picture (it still shows the old island, without the Scar).
+
+## UI
+- `UISkin` draws everything in code now: dark glass panels with a hairline edge and a thin brass line, flat buttons, slim bars, plain banners. Old callers are unchanged.
+- Item icons are a flat set drawn by `assets/ui4/make.py`. Headings are Merriweather Bold.
+
+## Syncing scripts into Studio without retyping
+`tools/SyncFromImage.luau` reads script sources out of a PNG (pixels = JSON of sources) that was uploaded as a Decal, and sets each script's Source. Claude packs the changed files with its `pack.py`, uploads the image through Open Cloud, and runs the loader with the decal id.
