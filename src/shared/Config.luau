@@ -434,6 +434,78 @@ Config.Quest = {
 	CollapseRadius = 17,
 }
 
+---------------------------------------------------------------------------
+-- Jobs (JobService, JournalController): side quests, so a run is about more than lasting the
+-- night. They belong to the whole crew, several run at once, and each pays Brass to everyone
+-- plus something into storage. A job appears with storm `From` (and `Needs` a quest flag if
+-- set). Goal types:
+--   Store <Kind>   put that much into the crew's storage      Kill / Repair / Craft / Trade
+--   Catch          fish caught        Forage  food picked      Mine <Kind>  ore or crystal mined
+--   Landmark       places found (Landmarks below)              Survive      storms lived through
+--   Bottle         letters in bottles found on the shore       Beacon       signal fires lit (1 oil each)
+-- The bottles, signal fires and the job board are built by tools/BuildJobs.luau (Map.Jobs).
+---------------------------------------------------------------------------
+Config.Jobs = {
+	List = {
+		{ Id = "DryWood", Name = "Dry Wood", Giver = "Maren", From = 1, Goal = { Type = "Store", Kind = "Wood", Count = 15 },
+			Text = "Put 15 wood into the crew's storage.", Brass = 25, Storage = { Oil = 2 },
+			Done = "That will see the stove through. Here: oil. You'll want it more than I do." },
+		{ Id = "SomethingHot", Name = "Something Hot", Giver = "Maren", From = 1, Goal = { Type = "Store", Kind = "Fish", Count = 4 },
+			Text = "Catch fish, cook them, and store 4 cooked fish.", Brass = 25, Storage = { Scrap = 2 },
+			Done = "Hot food. I'd forgotten. Take these hoops, they're good iron." },
+		{ Id = "KnowYourIsland", Name = "Know Your Island", Giver = "Maren", From = 1, Goal = { Type = "Landmark", Count = 4 },
+			Text = "Find 4 places on the island: the wreck, the old dock, the tide pools, the Scar, the western point.", Brass = 30,
+			Done = "Now you know where to run. And where not to." },
+		{ Id = "Letters", Name = "Letters from the Sea", Giver = "Maren", From = 1, Goal = { Type = "Bottle", Count = 6 },
+			Text = "Bottles wash up on the beaches. Find all 6 and read what the last keeper wrote.", Brass = 60,
+			Done = "So that is what happened to him. Keep them. Somebody should." },
+		{ Id = "ThinTheFog", Name = "Thin the Fog", Giver = "Maren", From = 2, Goal = { Type = "Kill", Count = 8 },
+			Text = "Kill 8 of the things that come with the storm.", Brass = 35, Storage = { Scrap = 3 },
+			Done = "Eight fewer at the door tonight." },
+		{ Id = "ShoredUp", Name = "Shored Up", Giver = "Maren", From = 2, Goal = { Type = "Repair", Count = 6 },
+			Text = "Make 6 repairs to the tower.", Brass = 30, Storage = { Wood = 4 },
+			Done = "She'll stand another night. Timber, for the next one." },
+		{ Id = "SignalFires", Name = "The Old Signal Fires", Giver = "Maren", From = 3, Goal = { Type = "Beacon", Count = 3 },
+			Text = "Three signal fires stand on the far hills. Light each one (1 oil each).", Brass = 70, Storage = { Oil = 3 },
+			Done = "I can see all three from here. If anyone is still out on that water, now they have somewhere to aim." },
+		{ Id = "GoodTools", Name = "Good Tools", Giver = "Maren", From = 3, Goal = { Type = "Craft", Count = 2 },
+			Text = "Craft 2 things at the workbench in the lighthouse.", Brass = 30,
+			Done = "Better. You were fighting the sea with driftwood." },
+		{ Id = "Forager", Name = "Live off the Land", Giver = "Maren", From = 4, Goal = { Type = "Forage", Count = 10 },
+			Text = "Find and eat 10 wild foods around the island: berries, apples, carrots, mushrooms, pumpkins.", Brass = 35, Storage = { Fish = 2 },
+			Done = "Now you know what's safe to eat. Half of staying alive out here is that." },
+		{ Id = "IronForTobias", Name = "Iron for the Lampwright", Giver = "Tobias", From = 4, Needs = "Rescued", Goal = { Type = "Mine", Kind = "Ore", Count = 6 },
+			Text = "Mine 6 iron ore in the Scar.", Brass = 40, Storage = { Scrap = 4 },
+			Done = "Good ore. I'll have rivets out of this by morning." },
+		{ Id = "Regular", Name = "A Regular Customer", Giver = "Maren", From = 5, Goal = { Type = "Trade", Count = 4 },
+			Text = "Trade with Maren 4 times (swaps don't count).", Brass = 30, Storage = { Oil = 2 },
+			Done = "You keep me in business. On this rock that is no small thing." },
+		{ Id = "ProperCull", Name = "A Proper Cull", Giver = "Tobias", From = 6, Needs = "Rescued", Goal = { Type = "Kill", Count = 25 },
+			Text = "Kill 25 creatures.", Brass = 80, Storage = { Oil = 4 },
+			Done = "Twenty-five. They'll remember this light." },
+		{ Id = "HoldTheNight", Name = "Hold the Night", Giver = "Tobias", From = 6, Needs = "Rescued", Goal = { Type = "Survive", Count = 5 },
+			Text = "Live through 5 more storms.", Brass = 100, Storage = { Scrap = 4, Wood = 6 },
+			Done = "Five nights. My father never managed five without losing the flame once." },
+	},
+	Landmarks = {
+		{ Id = "Wreck", Name = "the Wreck", At = Vector3.new(-367, 7, -229), Radius = 48 },
+		{ Id = "OldDock", Name = "the Old Dock", At = Vector3.new(-50, 4, -464), Radius = 46 },
+		{ Id = "TidePools", Name = "the Tide Pools", At = Vector3.new(568, 10, 90), Radius = 52 },
+		{ Id = "Scar", Name = "the Scar", At = Vector3.new(430, 11, 214), Radius = 36 },
+		{ Id = "WestPoint", Name = "the Western Point", At = Vector3.new(-618, 4, 190), Radius = 48 },
+	},
+	-- the last keeper's letters, in the order the bottles are found
+	Letters = {
+		"First night of the fog. It came in against the wind. I have never seen weather do that. I lit her early.",
+		"They do not like the lamp. I watched one stop at the edge of the light like a dog at a doorway. It waited there until dawn.",
+		"The supply boat did not come. I think it tried. There is a new wreck on the west beach and I do not look at it.",
+		"My son wants to go down into the Scar for crystal. He says the old lens was cut from it. I told him no. He is as stubborn as his sister.",
+		"Something tall walks the shore now when the fog is thickest. It does not hurry. I do not think it needs to.",
+		"If you are reading this, the light is yours. Keep her fed. Do not let her go out, not once. I did, once.",
+	},
+	TrackerLines = 3, -- how many open jobs the on-screen tracker lists
+}
+
 -- The Scar and its cave (tools/BuildRavine.luau carves it, tools/BuildCampAndCave.luau dresses it).
 -- Ore and crystal nodes are models in Map.Cave.Nodes with a "Node" attribute.
 Config.Cave = {

@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local ResourceService = require(script.Parent:WaitForChild("ResourceService"))
+local Rewards = require(script.Parent:WaitForChild("Rewards"))
 
 local F = Config.Fish
 local FishService = {}
@@ -135,6 +136,7 @@ local function spawnFish(school: School): Fish?
 		end
 		local here = m.PrimaryPart or v
 		if ResourceService.Give(player, "RawFish", if here and here:IsA("BasePart") then here.Position else nil) then
+			Rewards.Give(player, "Catch") -- counted by JobService
 			f.caught = true
 			prompt.Enabled = false
 			m:SetAttribute("Anim", "Flop")

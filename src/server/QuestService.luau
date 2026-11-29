@@ -334,6 +334,7 @@ local function setupNodes()
 				end
 				if ResourceService.Give(player, kind, handle.Position) then
 					m.Parent = hidden
+					Rewards.Give(player, "Mine" .. kind) -- counted by JobService
 				end
 			end)
 		end

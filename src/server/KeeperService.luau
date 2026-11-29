@@ -309,6 +309,13 @@ local function onReward(player: Player, kind: string)
 		KeeperService.Award(player, Config.Quest.Brass.Rescued, "Tobias is safe")
 	elseif kind == "Tempered" then
 		KeeperService.Award(player, Config.Quest.Brass.Tempered, "The lens is tempered")
+	elseif string.sub(kind, 1, 4) == "Job:" then
+		-- a finished job (JobService) pays its Brass to everyone
+		for _, job in Config.Jobs.List :: { any } do
+			if job.Id == string.sub(kind, 5) then
+				KeeperService.Award(player, job.Brass, job.Name)
+			end
+		end
 	elseif kind == "Repair" then
 		local n = (repairsThisRun[player] or 0) + 1
 		repairsThisRun[player] = n

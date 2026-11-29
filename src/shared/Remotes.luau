@@ -34,6 +34,7 @@ local EVENT_NAMES = {
 	"QuickPlay", -- client -> server: () the big PLAY button: put me on the best boat
 	"Trade", -- client -> server: (itemId: string) buy from the trader
 	"Traded", -- server -> client: (buyer: Player, itemId: string) someone traded for something
+	"OpenJournal", -- server -> client: () open the journal (the job board's prompt)
 	"Dialogue", -- server -> client: (speaker: string, lines: { string }) someone speaks to you
 }
 

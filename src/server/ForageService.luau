@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
+local Rewards = require(script.Parent:WaitForChild("Rewards"))
 
 local ForageService = {}
 
@@ -72,6 +73,7 @@ local function setup(model: Model)
 		setRipe(model, false)
 		prompt.Enabled = false
 		humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + heal)
+		Rewards.Give(player, "Forage") -- counted by JobService
 		Remotes.notify(player, string.format(LINES[kind] or "Tasty. +%d health", heal), "Good")
 		task.delay(F.RegrowSeconds, function()
 			if model.Parent then
