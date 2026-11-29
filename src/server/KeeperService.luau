@@ -208,6 +208,7 @@ local function publish(player: Player)
 	player:SetAttribute("Lantern", profile.Lantern)
 	player:SetAttribute("BestStorm", profile.BestStorm)
 	player:SetAttribute("RunsWon", profile.RunsWon)
+	player:SetAttribute("DailyClaimed", profile.DailyDay == math.floor(os.time() / 86400)) -- the harbor's player card
 	DataService.Changed(player)
 	nameplate(player, profile)
 end

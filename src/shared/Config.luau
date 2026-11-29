@@ -810,6 +810,23 @@ Config.Lobby = {
 	FullCountdown = 5, -- seconds from the party filling up until the boat casts off
 	CastOffSeconds = 4, -- the boat rows out this long before the teleport
 	ReturnDelay = 6, -- game servers: seconds after the end screen before everyone goes home
+	-- the harbor's screen (LobbyHud): what's new, and the tips that turn over under the title
+	News = {
+		"Side jobs from Maren and Tobias, and a keeper's journal (J)",
+		"The Scar: a cave with ore, crystal and someone to save",
+		"A trader whose stock grows with every storm",
+		"Three endings. Which one you get is up to your crew",
+	},
+	Tips = {
+		"Step onto an empty boat to start a party (1-4 sailors), or join one with room",
+		"Keep the lamp fed. If the light goes out, the run is over",
+		"Letters wash up in bottles on the beaches. Six of them tell the last keeper's story",
+		"Three signal fires stand on the far hills. Light them all and someone may see",
+		"Maren's brother went into the Scar for crystal. Her better stock stays locked until he's home",
+		"Brass buys titles and lanterns in the Locker, and it's yours to keep between runs",
+		"The first storm you survive each day pays a daily tide bonus",
+	},
+	TipSeconds = 7,
 }
 
 return Config

@@ -26,6 +26,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local UISkin = require(script.Parent:WaitForChild("UISkin"))
+local LobbyHud = require(script.Parent:WaitForChild("LobbyHud"))
 
 local LobbyController = {}
 
@@ -357,7 +358,7 @@ local function makeUi(): Ui
 	ruleFade.Parent = titleRule
 	titleRule.Parent = title
 	title.Parent = gui
-	local hint = label(gui, "Step onto an empty boat to start a party (1-4 sailors), or join one with room", UDim2.new(0.7, 0, 0, 26), UDim2.new(0.15, 0, 0, 162), Enum.Font.GothamBold, 20)
+	local hint = label(gui, "Step onto an empty boat to start a party (1-4 sailors), or join one with room", UDim2.new(0.44, 0, 0, 26), UDim2.new(0.28, 0, 0, 162), Enum.Font.GothamBold, 20)
 	hint.TextTransparency = 0.05
 	-- aboard panel (bottom centre)
 	local aboard = Instance.new("Frame")
@@ -560,6 +561,7 @@ function LobbyController.Start()
 	type BoatInfo = { model: Model, base: CFrame, offsets: { [BasePart]: CFrame }, phase: number, sign: Sign?, castAt: number }
 	local boats: { BoatInfo } = {}
 	local boatFolder = lobby:WaitForChild("Boats")
+	table.insert(restore, LobbyHud.Start(ui.gui, ui.hint, (ui :: any).play, boatFolder))
 	for _, m in boatFolder:GetChildren() do
 		if m:IsA("Model") then
 			local hull = m:FindFirstChild("Hull")

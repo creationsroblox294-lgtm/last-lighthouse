@@ -147,8 +147,8 @@ function KeeperController.Start()
 	local side = Instance.new("Frame")
 	side.Name = "SideButtons"
 	side.BackgroundTransparency = 1
-	side.AnchorPoint = Vector2.new(1, 0.5)
-	side.Position = UDim2.new(1, -10, 0.47, 0)
+	side.AnchorPoint = Vector2.new(1, 1)
+	side.Position = UDim2.new(1, -10, 1, -20) -- bottom right: the boat list has the right edge
 	side.Size = UDim2.fromOffset(104, 84)
 	side.Parent = gui
 	local function iconButton(name: string, image: string, caption: string, y: number): ImageButton

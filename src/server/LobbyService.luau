@@ -356,6 +356,31 @@ function LobbyService.Start()
 		local zone = pick.zone
 		root.CFrame = CFrame.new(zone.Position + Vector3.new(0, zone.Size.Y / 2 + 2.5, 0)) * pick.exit.CFrame.Rotation
 	end)
+	-- the boat list: join (or take) one boat by name
+	Remotes.event("JoinBoat").OnServerEvent:Connect(function(player: Player, name: any)
+		local t = now()
+		if typeof(name) ~= "string" or t - (lastQuick[player] or 0) < 1 or player:GetAttribute("Boat") then
+			return
+		end
+		lastQuick[player] = t
+		local root = rootOf(player)
+		if not root then
+			return
+		end
+		for _, boat in boats do
+			if boat.model.Name == name then
+				local empty = #boat.passengers == 0
+				local room = boat.size ~= nil and #boat.passengers < boat.size
+				if boat.castingOff or not (empty or room) then
+					Remotes.notify(player, "That boat can't take you right now. Try another!", nil)
+					return
+				end
+				local zone = boat.zone
+				root.CFrame = CFrame.new(zone.Position + Vector3.new(0, zone.Size.Y / 2 + 2.5, 0)) * boat.exit.CFrame.Rotation
+				return
+			end
+		end
+	end)
 	Players.PlayerRemoving:Connect(function(player)
 		lastQuick[player] = nil
 	end)

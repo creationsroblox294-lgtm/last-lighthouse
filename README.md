@@ -492,5 +492,14 @@ When your punch or harpoon lands, the server sends `HitConfirm` to you only, and
 - `UISkin` draws everything in code now: dark glass panels with a hairline edge and a thin brass line, flat buttons, slim bars, plain banners. Old callers are unchanged.
 - Item icons are a flat set drawn by `assets/ui4/make.py`. Headings are Merriweather Bold.
 
+## Side jobs and the journal
+`JobService` runs the 13 crew jobs in `Config.Jobs` (store, kill, repair, craft, trade, forage, mine, landmarks, letters in bottles, signal fires, storms survived). Jobs arrive with the storms, several run at once, and each pays Brass to everyone plus materials into storage. `JournalController` shows the tracker under the quest and the journal (J, or the job board at the camp): jobs, the story so far, and the letters found. `tools/BuildJobs.luau` rebuilds `Map.Jobs` (6 bottles, 3 signal fires, the board). Studio debug: `DebugGiveOil`.
+
+## The ending
+Living through storm 20 plays a film (`EndingController`) and one of three endings picked by `EndingService` (`Config.Ending`): **The Long Dawn** (Tobias home, lens tempered, all three signal fires lit: the relief ship comes), **The Light Kept** (Tobias home, the rest left undone) and **Alone with the Light** (Tobias never found). The last card shows the run's numbers and a hint at what another ending needs. The ship is `ReplicatedStorage.Assets.ReliefShip` (built in Blender, `assets/nature`); the horn and theme are made by `assets/sfx/synth_ending.py`. Studio debug: `DebugEnding = "Dawn" | "Kept" | "Alone"` shows one straight away; `DebugCannotLose` with `DebugStartStorm = 20` plays the real thing.
+
+## Harbor screen
+`LobbyHud` adds the player card (face, title, level, best storm, lights kept, daily bonus), the boat list with Join / Take buttons (`JoinBoat` remote), what's new (`Config.Lobby.News`) and turning tips (`Config.Lobby.Tips`) around the PLAY button.
+
 ## Syncing scripts into Studio without retyping
 `tools/SyncFromImage.luau` reads script sources out of a PNG (pixels = JSON of sources) that was uploaded as a Decal, and sets each script's Source. Claude packs the changed files with its `pack.py`, uploads the image through Open Cloud, and runs the loader with the decal id.
