@@ -9,6 +9,29 @@ require(script.Parent:WaitForChild("Typography")).Start()
 -- the core loop's Brass counter and Keeper's Locker work in the harbor and on the island
 require(script.Parent:WaitForChild("KeeperController")).Start()
 require(script.Parent:WaitForChild("ShopController")).Start() -- the Harbor Store
+require(script.Parent:WaitForChild("SprintController")).Start() -- Shift to run, in the harbor and on the island
+
+-- Shift is for running, so Roblox's shift lock (the mouse-lock camera) moves to Ctrl. The
+-- camera scripts toggle it from an InputAction with two keyboard bindings; point those at Ctrl.
+task.spawn(function()
+	local module = game:GetService("StarterPlayer"):WaitForChild("PlayerModule", 30)
+	local contexts = module and module:WaitForChild("InputContexts", 30)
+	local camera = contexts and contexts:WaitForChild("CameraContext", 30)
+	local action = camera and camera:WaitForChild("MouseLockSwitchAction", 30)
+	if not action then
+		return
+	end
+	local swap = { [Enum.KeyCode.LeftShift] = Enum.KeyCode.LeftControl, [Enum.KeyCode.RightShift] = Enum.KeyCode.RightControl }
+	local function rebind(binding: Instance)
+		if binding:IsA("InputBinding") and swap[binding.KeyCode] then
+			binding.KeyCode = swap[binding.KeyCode]
+		end
+	end
+	for _, binding in action:GetChildren() do
+		rebind(binding)
+	end
+	action.ChildAdded:Connect(rebind)
+end)
 if GameMode.Wait() == "Lobby" then
 	local LobbyController = require(script.Parent:WaitForChild("LobbyController"))
 	LobbyController.Start()
@@ -26,7 +49,6 @@ local HollowController = require(script.Parent:WaitForChild("HollowController"))
 local TreeAnimalController = require(script.Parent:WaitForChild("TreeAnimalController"))
 local PunchController = require(script.Parent:WaitForChild("PunchController"))
 local IntroController = require(script.Parent:WaitForChild("IntroController"))
-local SprintController = require(script.Parent:WaitForChild("SprintController"))
 local MinimapController = require(script.Parent:WaitForChild("MinimapController"))
 local StormFXController = require(script.Parent:WaitForChild("StormFXController"))
 local StormReactionController = require(script.Parent:WaitForChild("StormReactionController"))
@@ -48,7 +70,6 @@ LadderController.Start()
 HollowController.Start()
 TreeAnimalController.Start()
 PunchController.Start()
-SprintController.Start()
 MinimapController.Start()
 StormFXController.Start()
 StormReactionController.Start()

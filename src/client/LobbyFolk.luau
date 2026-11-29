@@ -261,9 +261,30 @@ function LobbyFolk.Start(lobby: Instance): () -> ()
 	end
 	ground.FilterDescendantsInstances = floors
 	ground.IgnoreWater = true
+	-- Five rays under the feet and the middle height of the five: one ray alone drops through
+	-- the gaps between the dock's planks (and climbs every rope and cleat), which made them
+	-- bob in and out of the boards as they walked.
+	local FEET = { { 0, 0 }, { 0.9, 0.5 }, { -0.5, 0.9 }, { -0.9, -0.5 }, { 0.5, -0.9 } }
+	local found = table.create(5, 0)
 	local function heightAt(x: number, z: number, fallback: number): number
-		local hit = Workspace:Raycast(Vector3.new(x, 40, z), Vector3.new(0, -80, 0), ground)
-		return if hit then hit.Position.Y else fallback
+		local n = 0
+		for _, o in FEET do
+			local hit = Workspace:Raycast(Vector3.new(x + o[1], 40, z + o[2]), Vector3.new(0, -80, 0), ground)
+			if hit then
+				n += 1
+				found[n] = hit.Position.Y
+			end
+		end
+		if n == 0 then
+			return fallback
+		end
+		for i = n + 1, 5 do
+			found[i] = -math.huge
+		end
+		table.sort(found, function(a, b)
+			return a > b
+		end)
+		return found[math.ceil(n / 2)]
 	end
 
 	local walkers: { Walker } = {}
@@ -353,7 +374,7 @@ function LobbyFolk.Start(lobby: Instance): () -> ()
 					local step = math.min(dist, w.speed * dt)
 					local x, z = w.pos.X + dir.X * step, w.pos.Z + dir.Z * step
 					local y = heightAt(x, z, w.pos.Y)
-					w.pos = Vector3.new(x, w.pos.Y + (y - w.pos.Y) * math.min(1, dt * 10), z)
+					w.pos = Vector3.new(x, w.pos.Y + (y - w.pos.Y) * math.min(1, dt * 5), z)
 					w.phase += step * 1.2 / fig.scale
 					-- turn toward the way they are going
 					w.yaw += wrap(math.atan2(-dir.X, -dir.Z) - w.yaw) * math.min(1, dt * 6)

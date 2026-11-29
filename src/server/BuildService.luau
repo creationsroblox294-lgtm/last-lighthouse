@@ -40,7 +40,7 @@ local FLOOR_LABEL = { GroundFloor = "ground floor", BunkRoom = "bunk room", Lamp
 
 local SLOTS = {
 	{ name = "RampBarricade", cf = CFrame.new(-10, 8.4, 175), size = Vector3.new(16, 3, 1.5) },
-	{ name = "DoorBarricade", cf = CFrame.new(-10, 9.1, 163.1), size = Vector3.new(10, 3, 1.5) },
+	{ name = "DoorBarricade", cf = CFrame.new(-9.5, 9.1, 167.9), size = Vector3.new(13, 3, 1.5) },
 }
 
 local function paintFloor(name: string)

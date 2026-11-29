@@ -76,8 +76,8 @@ end
 local function grant(player: Player, product: any): boolean
 	if product.Brass then
 		local profile = DataService.GetProfile(player)
-		if not profile then
-			return false
+		if not profile or not DataService.WillSave(player) then
+			return false -- Roblox asks again later, when the profile is one that saves
 		end
 		profile.Brass += product.Brass -- bought Brass is not "earned": no bonus, no leaderboard
 		DataService.Changed(player)

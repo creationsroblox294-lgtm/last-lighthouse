@@ -76,7 +76,7 @@ for row = 0, 1 do
 end
 for _, s in { -1, 1 } do
 	local lamp = part("Lamp", Vector3.new(0.8, 1.1, 0.8), base * CFrame.new(s * 5.2, 7.2, -3.9), Enum.Material.Neon, Color3.fromRGB(255, 196, 120)); lamp.CanCollide = false
-	local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 190, 116); l.Range = 22; l.Brightness = 1.6; l.Parent = lamp
+	local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 190, 116); l.Range = 18; l.Brightness = 1.0; l.Parent = lamp
 end
 -- the shopkeeper
 local keeper = Nature.Trader:Clone()

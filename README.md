@@ -509,6 +509,11 @@ Living through storm 20 plays a film (`EndingController`) and one of three endin
 
 The two chests are a Blender mesh (`ReplicatedStorage.Assets.SeaChest`, `assets/nature/SeaChest.fbx`); run `tools/PlaceChests.luau` after `BuildLobbyLife` to put it back. The daily chest stands open, heaped with coins until you have opened it that day.
 
+## Moving about
+Hold **Shift** to run, in the harbor and on the island (`SprintService`, `SprintController`); a full backpack still slows you but no longer stops you running. Roblox's shift lock is moved to **Ctrl** (`Main.client` rebinds the camera's `MouseLockSwitchAction`).
+
+The lighthouse was made 1.4 times wider (not taller) by `tools/WidenLighthouse.luau`: walls, floors, hatches and windows are stretched, furniture and ladders only moved outward. The tower as it was is kept in `ServerStorage.Lighthouse_Narrow`. `BuildService`'s door barricade, `Config.World.DoorFront` and `LadderController`'s step-off distance were moved to match.
+
 ## The Harbor Store (Robux)
 `Config.Shop` lists the game passes and developer products; `ShopService` checks ownership and grants receipts, `ShopController` is the store window (Shop button in the harbor, or the shopkeeper at the kiosk built by `tools/BuildShopKiosk.luau`). Passes become `Pass_<Key>` player attributes: Double Brass (`KeeperService.Award`), Well-Stocked Boat (storage at storm 1), Bigger Pack (`ResourceService`), VIP Keeper (daily chest 100, gold glow). Products: two Brass bundles, Fireworks, Foghorn. **Every `Id` is 0 until the passes and products are created on the Creator Dashboard**; players see "Soon", and in Studio the button pretend-buys so it can be tested.
 

@@ -65,6 +65,7 @@ require(Server:WaitForChild("ShopService")).Start() -- game passes and products 
 require(Server:WaitForChild("CollectionService")).Start() -- what a keeper has done across every run
 require(Server:WaitForChild("RejoinService")).Start() -- getting back to a crew after a dropped connection
 require(Server:WaitForChild("ReferralService")).Start() -- invites that pay, and the play-with-a-friend bonus
+require(Server:WaitForChild("SprintService")).Start() -- Shift to run, in the harbor and on the island
 
 if mode == "Lobby" then
 	showWorld("Lobby")
@@ -121,7 +122,6 @@ local IntroService = require(Server:WaitForChild("IntroService"))
 local PlayerService = require(Server:WaitForChild("PlayerService"))
 local ForageService = require(Server:WaitForChild("ForageService"))
 local TreeAnimalService = require(Server:WaitForChild("TreeAnimalService"))
-local SprintService = require(Server:WaitForChild("SprintService"))
 local StormEffectsService = require(Server:WaitForChild("StormEffectsService"))
 
 LightService.Start()
@@ -144,7 +144,6 @@ PlayerService.Start()
 KeeperService.StartGame()
 ForageService.Start()
 TreeAnimalService.Start()
-SprintService.Start()
 StormEffectsService.Start()
 
 -- A party's own server: when the run is over, row everyone back to the harbor

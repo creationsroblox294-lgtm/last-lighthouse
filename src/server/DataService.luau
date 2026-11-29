@@ -261,6 +261,12 @@ function DataService.GetProfile(player: Player): Profile?
 	return profiles[player]
 end
 
+-- Is this player's profile one that will be written back (loaded and locked by this server)?
+-- Bought Brass is only handed over when it is, so a purchase is never lost with an unsaved session.
+function DataService.WillSave(player: Player): boolean
+	return store == nil or canSave[player] == true
+end
+
 function DataService.LevelOf(profile: Profile): number
 	return levelOf(profile)
 end

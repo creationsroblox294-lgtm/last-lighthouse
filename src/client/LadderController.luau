@@ -85,7 +85,7 @@ function LadderController.Start()
 			if state == Enum.HumanoidStateType.Climbing and moving and localPos.Y > halfY - 3.4 and localPos.Y < halfY + 1.5
 				and math.abs(localPos.Z) < 4 then
 				local side = if localPos.X >= 0 then 1 else -1
-				local target = truss.CFrame * CFrame.new(side * 3.9, halfY + 3.0, 0)
+				local target = truss.CFrame * CFrame.new(side * 5.4, halfY + 3.0, 0)
 				local away = (truss.CFrame.RightVector * side) * Vector3.new(1, 0, 1)
 				hop(root, humanoid, CFrame.lookAt(target.Position, target.Position + away), function()
 					humanoid:ChangeState(Enum.HumanoidStateType.Running)
