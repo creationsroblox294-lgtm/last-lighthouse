@@ -177,7 +177,7 @@ while (count.Driftwood or 0) < 11 and tries < 300 do
 		local l = Nature.Log.Bark:Clone()
 		local long = math.max(l.Size.X, l.Size.Y, l.Size.Z)
 		l.Size = l.Size * (rng:NextNumber(5, 11) / long)
-		l.Material = Enum.Material.Wood
+		l.Material = Enum.Material.WoodPlanks -- the Driftwood variant is made for planks
 		l.MaterialVariant = "Driftwood"
 		l.Color = Color3.fromRGB(168, 156, 140):Lerp(Color3.fromRGB(120, 110, 100), rng:NextNumber())
 		l.CFrame = CFrame.new(pos + Vector3.new(0, 0.35, 0)) * CFrame.Angles(0, rng:NextNumber(0, math.pi * 2), rng:NextNumber(-0.06, 0.06))
@@ -189,6 +189,17 @@ while (count.Driftwood or 0) < 11 and tries < 300 do
 end
 
 root.Parent = lobby
+-- the old builds (dock, huts, boats, boards) get the same weathered planks, greyed toward driftwood
+local grey = Color3.fromRGB(124, 112, 98)
+for _, name in { "Dock", "Huts", "Boats", "Props", "Boards", "Lanterns" } do
+	local f = lobby:FindFirstChild(name)
+	for _, p in (if f then f:GetDescendants() else {}) do
+		if p:IsA("BasePart") and p.Material == Enum.Material.WoodPlanks and p.MaterialVariant == "" then
+			p.MaterialVariant = "Driftwood"
+			p.Color = p.Color:Lerp(grey, 0.4)
+		end
+	end
+end
 local out = {}
 for k, v in count do table.insert(out, k .. "=" .. v) end
 table.sort(out)

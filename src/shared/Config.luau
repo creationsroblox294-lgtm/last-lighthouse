@@ -827,6 +827,50 @@ Config.Lobby = {
 		"The first storm you survive each day pays a daily tide bonus",
 	},
 	TipSeconds = 7,
+	-- things to do in the harbor (tools/BuildLobbyLife.luau, HarborService, LobbyLife)
+	DailyChest = 40, -- Brass, once a day (UTC)
+	SecretChest = 150, -- Brass, once ever: the chest hidden on the north headland
+	TelescopeSeconds = 7,
+	Folk = { -- who you can talk to; each press of the prompt says the next line
+		OldSalt = {
+			Name = "Old Salt",
+			Lines = {
+				"Twenty storms. That's what it takes. I counted eleven before I stopped counting.",
+				"The fog doesn't like the light. Keep the lamp fed and it keeps its distance.",
+				"Don't all stand in the tower. Somebody has to bring the wood in.",
+				"They say there's a chest up on the north rocks. I'm too old to go and look.",
+			},
+		},
+		Harbormaster = {
+			Name = "Harbormaster",
+			Lines = {
+				"Boats leave when the crew's aboard. Step on an empty one and pick your number.",
+				"Those boards? Best storm, lights kept, brass earned. Get your name up there.",
+				"The steamer in the bay is the supply run. She won't go near the island in fog.",
+			},
+		},
+		Fishmonger = {
+			Name = "Fishmonger",
+			Lines = {
+				"Fresh this morning. Out there you'll have to catch your own, and cook it.",
+				"Raw fish will keep you standing. Cooked fish will keep you fighting.",
+			},
+		},
+		Chandler = {
+			Name = "Chandler",
+			Lines = {
+				"Lamp oil. Out on the island it's worth more than brass.",
+				"There are three old signal fires on the hills out there. One tin of oil lights one.",
+			},
+		},
+		Netmender = {
+			Name = "Net Mender",
+			Lines = {
+				"My brother kept that light once. He wrote letters and threw them in the sea.",
+				"If you find a bottle on the beach out there, read it. Somebody should.",
+			},
+		},
+	},
 }
 
 return Config

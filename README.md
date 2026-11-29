@@ -503,5 +503,7 @@ Living through storm 20 plays a film (`EndingController`) and one of three endin
 
 `tools/DressLobby.luau` fills the harbor in (`Lobby.Dressing`): a treeline and wooded hills, bushes, snags, boulders, pebbles and driftwood from the Nature meshes. The dusk lighting in `LobbyController.dusk()` is warmer where the sun lands and less of an orange wash; the boat signs are smaller and sit overhead.
 
+**Things to do in the harbor** (`tools/BuildLobbyLife.luau` builds `Lobby.Life`; `HarborService` and `LobbyLife` run it): a three-stall market and five people to talk to (`Config.Lobby.Folk`), a daily chest by the spawn and a one-time chest hidden on the north headland (claims live in the profile's `Redeemed` set), a lookout tower with a ladder and a telescope trained on the lighthouse, the supply steamer at anchor, strings of lights, benches by the fire, beached boats and lobster pots. `tools/PolishHarbor.luau` adds porches, woodpiles, chimney smoke and window light to the huts and fenders to the dock.
+
 ## Syncing scripts into Studio without retyping
 `tools/SyncFromImage.luau` reads script sources out of a PNG (pixels = JSON of sources) that was uploaded as a Decal, and sets each script's Source. Claude packs the changed files with its `pack.py`, uploads the image through Open Cloud, and runs the loader with the decal id.

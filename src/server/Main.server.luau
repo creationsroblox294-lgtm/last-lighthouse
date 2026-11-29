@@ -69,6 +69,7 @@ if mode == "Lobby" then
 	LobbyService.Start()
 	local LeaderboardService = require(Server:WaitForChild("LeaderboardService"))
 	LeaderboardService.Start()
+	require(Server:WaitForChild("HarborService")).Start()
 	if not RunService:IsStudio() then
 		-- a real lobby server never runs the game
 		return
