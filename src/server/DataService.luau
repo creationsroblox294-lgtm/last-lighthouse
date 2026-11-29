@@ -39,6 +39,9 @@ export type Profile = {
 	Letters: number, -- the most keeper's letters read in one run
 	Endings: { [string]: boolean }, -- endings seen
 	JobsDone: { [string]: boolean }, -- side jobs ever finished
+	ReferredBy: number, -- user id of whoever invited them (0 = nobody)
+	ReferralPaid: boolean, -- their first storm has been survived and both sides credited
+	Recruits: number, -- friends they brought in who survived a storm
 	Version: number,
 }
 
@@ -66,6 +69,9 @@ local function defaultProfile(): Profile
 		Letters = 0,
 		Endings = {},
 		JobsDone = {},
+		ReferredBy = 0,
+		ReferralPaid = false,
+		Recruits = 0,
 		Version = 2,
 	}
 end

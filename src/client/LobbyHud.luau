@@ -5,7 +5,6 @@
 --     whether today's tide bonus is still waiting
 --   * the boat list (top right): every boat, who leads it, how full it is, and a button to
 --     join or take it without walking down the dock
---   * what's new (bottom left)
 --   * tips that turn over under the title, and how many keepers are in the harbor
 -- LobbyHud.Start returns a function that takes it all down again.
 
@@ -69,7 +68,7 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 	---------------------------------------------------------------------------
 	-- Your card
 	---------------------------------------------------------------------------
-	local card, cardScale = panel(gui, "PlayerCard", Vector2.new(0, 0), UDim2.fromOffset(12, TOP), UDim2.fromOffset(312, 152))
+	local card, cardScale = panel(gui, "PlayerCard", Vector2.new(0, 0), UDim2.fromOffset(12, TOP), UDim2.fromOffset(312, 132))
 	table.insert(scales, cardScale)
 	local face = Instance.new("ImageLabel")
 	face.BackgroundColor3 = UISkin.Raise
@@ -106,28 +105,17 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		caption.Text = key
 		stats[key] = value
 	end
-	UISkin.rule(card, UDim2.new(0, 14, 0, 86), UDim2.new(1, -28, 0, 1)).ZIndex = 3
-	local dot = Instance.new("Frame")
-	dot.BorderSizePixel = 0
-	dot.Position = UDim2.fromOffset(16, 95)
-	dot.Size = UDim2.fromOffset(7, 7)
-	dot.ZIndex = 3
-	dot.Parent = card
-	local dotCorner = Instance.new("UICorner")
-	dotCorner.CornerRadius = UDim.new(1, 0)
-	dotCorner.Parent = dot
-	local daily = text(card, UDim2.fromOffset(30, 90), UDim2.new(1, -44, 0, 16), Typography.SemiBold, 12, UISkin.Soft)
-
+	UISkin.rule(card, UDim2.new(0, 14, 0, 84), UDim2.new(1, -28, 0, 1)).ZIndex = 3
 	-- the daily chest's seven days
-	local streakLabel = text(card, UDim2.fromOffset(16, 110), UDim2.fromOffset(120, 14), Typography.SemiBold, 9, UISkin.Soft)
+	local streakLabel = text(card, UDim2.fromOffset(16, 92), UDim2.fromOffset(120, 14), Typography.SemiBold, 9, UISkin.Soft)
 	streakLabel.Text = "DAILY CHEST"
-	local streakInfo = text(card, UDim2.new(1, -136, 0, 108), UDim2.fromOffset(122, 16), Typography.SemiBold, 11, UISkin.Text)
+	local streakInfo = text(card, UDim2.new(1, -136, 0, 90), UDim2.fromOffset(122, 16), Typography.SemiBold, 11, UISkin.Text)
 	streakInfo.TextXAlignment = Enum.TextXAlignment.Right
 	local pips: { Frame } = {}
 	for i = 1, #Config.Lobby.Streak do
 		local pip = Instance.new("Frame")
 		pip.BorderSizePixel = 0
-		pip.Position = UDim2.fromOffset(84 + (i - 1) * 13, 113)
+		pip.Position = UDim2.fromOffset(84 + (i - 1) * 13, 95)
 		pip.Size = UDim2.fromOffset(if i == #Config.Lobby.Streak then 11 else 9, 9)
 		pip.ZIndex = 3
 		pip.Parent = card
@@ -137,7 +125,7 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		pips[i] = pip
 	end
 	-- the collection
-	local collection = text(card, UDim2.fromOffset(16, 128), UDim2.new(1, -32, 0, 14), Typography.SemiBold, 10, UISkin.Soft)
+	local collection = text(card, UDim2.fromOffset(16, 110), UDim2.new(1, -32, 0, 14), Typography.SemiBold, 10, UISkin.Soft)
 	collection.RichText = true
 
 	local function refreshCard()
@@ -153,12 +141,6 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		stats["LEVEL"].Text = tostring(math.max(1, num(player, "KeeperLevel")))
 		stats["BEST STORM"].Text = tostring(num(player, "BestStorm"))
 		stats["LIGHTS KEPT"].Text = tostring(num(player, "RunsWon"))
-		local claimed = player:GetAttribute("DailyClaimed") == true
-		dot.BackgroundColor3 = if claimed then UISkin.Soft else UISkin.Good
-		daily.TextColor3 = if claimed then UISkin.Soft else UISkin.Good
-		daily.Text = if claimed
-			then "Daily tide bonus claimed. Back tomorrow"
-			else `Daily tide bonus ready: +{Config.Keeper.Earn.DailyBonus} Brass for your first storm`
 		-- streak: days already banked are brass, today's is green until it is opened
 		local day = math.clamp(num(player, "ChestStreak"), 1, #pips)
 		local open = player:GetAttribute("DailyChestOpen") == true
@@ -170,7 +152,7 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		streakInfo.Text = if open then `Day {day}: {pay} Brass` else `Day {day} opened`
 		streakInfo.TextColor3 = if open then UISkin.Good else UISkin.Soft
 		local gold = "#c9a462"
-		collection.Text = `ENDINGS <font color="{gold}">{num(player, "ColEndings")}/{#Config.Ending.Order}</font>   LETTERS <font color="{gold}">{num(player, "ColLetters")}/{#Config.Jobs.Letters}</font>   JOBS <font color="{gold}">{num(player, "ColJobs")}/{#Config.Jobs.List}</font>`
+		collection.Text = `ENDINGS <font color="{gold}">{num(player, "ColEndings")}/{#Config.Ending.Order}</font>   LETTERS <font color="{gold}">{num(player, "ColLetters")}/{#Config.Jobs.Letters}</font>   JOBS <font color="{gold}">{num(player, "ColJobs")}/{#Config.Jobs.List}</font>   RECRUITS <font color="{gold}">{num(player, "Recruits")}</font>`
 	end
 	table.insert(connections, player.AttributeChanged:Connect(refreshCard))
 	refreshCard()
@@ -187,8 +169,8 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 	table.sort(boats, function(a, b)
 		return num(a, "Number") < num(b, "Number")
 	end)
-	local ROW = 38
-	local list, listScale = panel(gui, "BoatList", Vector2.new(1, 0), UDim2.new(1, -12, 0, TOP), UDim2.fromOffset(312, 44 + ROW * #boats + 8))
+	local ROW = 32
+	local list, listScale = panel(gui, "BoatList", Vector2.new(1, 0), UDim2.new(1, -12, 0, TOP), UDim2.fromOffset(248, 44 + ROW * #boats + 8))
 	table.insert(scales, listScale)
 	local listHead = text(list, UDim2.fromOffset(14, 10), UDim2.fromOffset(120, 16), Typography.SemiBold, 12, UISkin.Brass)
 	listHead.Text = "BOATS"
@@ -219,13 +201,13 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		local lampCorner = Instance.new("UICorner")
 		lampCorner.CornerRadius = UDim.new(1, 0)
 		lampCorner.Parent = lamp
-		local name = text(list, UDim2.fromOffset(34, y + 3), UDim2.fromOffset(70, 16), Typography.Bold, 14, UISkin.Text)
+		local name = text(list, UDim2.fromOffset(34, y), UDim2.fromOffset(60, ROW), Typography.Bold, 13, UISkin.Text)
 		name.Text = `Boat {num(m, "Number")}`
-		local status = text(list, UDim2.fromOffset(34, y + 19), UDim2.new(1, -124, 0, 14), Typography.Body, 12, UISkin.Soft)
+		local status = text(list, UDim2.fromOffset(92, y), UDim2.new(1, -168, 0, ROW), Typography.Body, 12, UISkin.Soft)
 		local button = Instance.new("TextButton")
 		button.AnchorPoint = Vector2.new(1, 0.5)
 		button.Position = UDim2.new(1, -14, 0, y + ROW / 2)
-		button.Size = UDim2.fromOffset(66, 26)
+		button.Size = UDim2.fromOffset(56, 24)
 		button.FontFace = Typography.SemiBold
 		button.TextSize = 13
 		button.Text = "Join"
@@ -251,20 +233,20 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 			local color = UISkin.Soft
 			local action: string? = nil
 			if cast > 0 then
-				state, color = "Rowing out to the lighthouse", UISkin.Bad
+				state, color = "Rowing out", UISkin.Bad
 			elseif count == 0 then
-				state, color, action = "Empty. Take it and pick your crew size", UISkin.Good, "Take"
+				state, color, action = "Empty", UISkin.Good, "Take"
 			elseif cap == 0 then
 				state, color = `{who} is setting up`, UISkin.Brass
 			elseif count >= cap then
 				local left = math.max(0, math.ceil(leaves - now))
-				state, color = if leaves > 0 then `Full. Sailing in {left}s` else "Full", UISkin.Bad
+				state, color = if leaves > 0 then `Full, sailing in {left}s` else "Full", UISkin.Bad
 			else
-				state, color, action = `{who}'s crew  ·  {count}/{cap}`, UISkin.Brass, "Join"
+				state, color, action = `{who}  {count}/{cap}`, UISkin.Brass, "Join"
 			end
 			local aboard = mine == m.Name
 			if aboard then
-				state = "You're aboard" .. (if cap > 0 then `  ·  {count}/{cap}` else "")
+				state = "You" .. (if cap > 0 then `  {count}/{cap}` else "")
 			end
 			row.status.Text = state
 			row.lamp.BackgroundColor3 = color
@@ -275,47 +257,12 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 			end
 		end
 		local n = #Players:GetPlayers()
-		online.Text = if n == 1 then "1 keeper in the harbor" else `{n} keepers in the harbor`
+		online.Text = if n == 1 then "1 here" else `{n} here`
 	end
 
 	---------------------------------------------------------------------------
-	-- What's new
+	-- PLAY: a slow pulse, so it reads as the thing to press, and the way back to a dropped crew
 	---------------------------------------------------------------------------
-	local news = Config.Lobby.News :: { string }
-	local newsPanel, newsScale = panel(gui, "News", Vector2.new(0, 1), UDim2.new(0, 12, 1, -16), UDim2.fromOffset(312, 42 + 20 * #news + 8))
-	table.insert(scales, newsScale)
-	local newsHead = text(newsPanel, UDim2.fromOffset(14, 10), UDim2.new(1, -28, 0, 16), Typography.SemiBold, 12, UISkin.Brass)
-	newsHead.Text = "WHAT'S NEW"
-	UISkin.rule(newsPanel, UDim2.new(0, 14, 0, 34), UDim2.new(1, -28, 0, 1)).ZIndex = 3
-	for i, line in news do
-		local bullet = Instance.new("Frame")
-		bullet.BorderSizePixel = 0
-		bullet.BackgroundColor3 = UISkin.Brass
-		bullet.Position = UDim2.fromOffset(16, 42 + (i - 1) * 20 + 8)
-		bullet.Size = UDim2.fromOffset(4, 4)
-		bullet.ZIndex = 3
-		bullet.Parent = newsPanel
-		local l = text(newsPanel, UDim2.fromOffset(28, 42 + (i - 1) * 20), UDim2.new(1, -40, 0, 20), Typography.Body, 12, UISkin.Text)
-		l.Text = line
-	end
-
-	---------------------------------------------------------------------------
-	-- PLAY: a line under it and a slow pulse, so it reads as the thing to press
-	---------------------------------------------------------------------------
-	local under = Instance.new("TextLabel")
-	under.Name = "PlayNote"
-	under.BackgroundTransparency = 1
-	under.AnchorPoint = Vector2.new(0.5, 1)
-	under.Position = UDim2.new(0.5, 0, 1, -104)
-	under.Size = UDim2.fromOffset(420, 16)
-	under.FontFace = Typography.SemiBold
-	under.TextSize = 13
-	under.TextColor3 = UISkin.Text
-	under.TextStrokeColor3 = Color3.new(0, 0, 0)
-	under.TextStrokeTransparency = 0.6
-	under.Text = "Quick play: joins a crew with room, or takes a free boat"
-	under.ZIndex = 4
-	under.Parent = gui
 	-- back to a crew you dropped out of (RejoinService sets the attribute)
 	local rejoin = Instance.new("TextButton")
 	rejoin.Name = "Rejoin"
@@ -383,9 +330,6 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		for _, scale in scales do
 			scale.Scale = s
 		end
-		-- narrow screens: the list and the news would run into the title and PLAY
-		newsPanel.Visible = v.X >= 900
-		under.Visible = play.Visible
 		rejoin.Visible = play.Visible and player:GetAttribute("RejoinAvailable") == true
 		refreshBoats()
 	end))

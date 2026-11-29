@@ -64,6 +64,7 @@ KeeperService.Start()
 require(Server:WaitForChild("ShopService")).Start() -- game passes and products work in the harbor and on the island
 require(Server:WaitForChild("CollectionService")).Start() -- what a keeper has done across every run
 require(Server:WaitForChild("RejoinService")).Start() -- getting back to a crew after a dropped connection
+require(Server:WaitForChild("ReferralService")).Start() -- invites that pay, and the play-with-a-friend bonus
 
 if mode == "Lobby" then
 	showWorld("Lobby")

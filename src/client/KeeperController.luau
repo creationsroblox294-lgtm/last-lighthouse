@@ -189,7 +189,10 @@ function KeeperController.Start()
 		end)
 		if ok and can then
 			pcall(function()
-				SocialService:PromptGameInvite(player)
+				-- the invite says who sent it, so ReferralService can credit them
+				local options = Instance.new("ExperienceInviteOptions")
+				options.LaunchData = "ref:" .. player.UserId
+				SocialService:PromptGameInvite(player, options)
 			end)
 		end
 	end)

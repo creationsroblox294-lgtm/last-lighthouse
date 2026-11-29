@@ -615,6 +615,18 @@ Config.Collection = {
 	AllJobs = 500,
 }
 
+-- Friend referrals (ReferralService). The Invite button's invite carries the sender's id.
+-- When an invited player who has never survived a storm survives their first, they get
+-- Friend Brass and the inviter gets Inviter Brass (next time they load in), plus a milestone
+-- bounty at each count below. Playing a run with a Roblox friend pays FriendBonus extra Brass.
+Config.Referral = {
+	Inviter = 150,
+	Friend = 75,
+	FriendBonus = 0.2,
+	Milestones = { { 1, 100 }, { 3, 300 }, { 5, 600 }, { 10, 1500 } },
+	Store = "Referrals_v1",
+}
+
 -- Rejoin (RejoinService): a crew's server is remembered for this long after you drop out of it
 Config.Rejoin = { Seconds = 1800, RefreshSeconds = 240 }
 
@@ -716,6 +728,7 @@ Config.Keeper = {
 		{ Id = "Archivist", Name = "Archivist", Stat = "ColLetters", Need = 6, Color = Color3.fromRGB(200, 226, 210), Blurb = "Read all six of the last keeper's letters in one run." },
 		{ Id = "OddJobber", Name = "Jack of All Trades", Stat = "ColJobs", Need = 13, Color = Color3.fromRGB(150, 220, 160), Blurb = "Finish every one of the side jobs at least once." },
 		{ Id = "EveryDawn", Name = "Seen Every Dawn", Stat = "ColEndings", Need = 3, Color = Color3.fromRGB(255, 190, 220), Blurb = "See all three endings." },
+		{ Id = "Recruiter", Name = "Harbor Recruiter", Stat = "Recruits", Need = 5, Color = Color3.fromRGB(150, 200, 255), Blurb = "Bring five friends who each survive a storm." },
 		{ Id = "Keeper", Name = "Keeper of the Light", Cost = 3000, Color = Color3.fromRGB(255, 226, 130), Blurb = "The rarest title on the coast." },
 	},
 }
@@ -883,13 +896,7 @@ Config.Lobby = {
 	FullCountdown = 5, -- seconds from the party filling up until the boat casts off
 	CastOffSeconds = 4, -- the boat rows out this long before the teleport
 	ReturnDelay = 6, -- game servers: seconds after the end screen before everyone goes home
-	-- the harbor's screen (LobbyHud): what's new, and the tips that turn over under the title
-	News = {
-		"Side jobs from Maren and Tobias, and a keeper's journal (J)",
-		"The Scar: a cave with ore, crystal and someone to save",
-		"A trader whose stock grows with every storm",
-		"Three endings. Which one you get is up to your crew",
-	},
+	-- the tips that turn over under the harbor's title (LobbyHud)
 	Tips = {
 		"Step onto an empty boat to start a party (1-4 sailors), or join one with room",
 		"Keep the lamp fed. If the light goes out, the run is over",

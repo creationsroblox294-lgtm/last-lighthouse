@@ -71,6 +71,8 @@ local function titleUnlocked(profile: Profile, t: any): boolean
 			value = profile.Letters
 		elseif t.Stat == "StreakBest" then
 			value = profile.StreakBest
+		elseif t.Stat == "Recruits" then
+			value = profile.Recruits
 		elseif t.Stat == "ColEndings" then
 			for _ in profile.Endings do
 				value += 1
@@ -272,6 +274,9 @@ function KeeperService.Award(player: Player, amount: number, reason: string)
 	local bonus = 1 + tierOf(profile, "OldSalt") * perks.OldSalt.PerTier / 100
 	if player:GetAttribute("Pass_DoubleBrass") == true then
 		bonus *= 2 -- the Double Brass pass (ShopService)
+	end
+	if player:GetAttribute("FriendBonus") == true then
+		bonus *= 1 + Config.Referral.FriendBonus -- a Roblox friend is in the crew (ReferralService)
 	end
 	local paid = math.floor(amount * bonus + 0.5)
 	profile.Brass += paid

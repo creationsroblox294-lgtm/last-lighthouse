@@ -166,7 +166,7 @@ local function play(id: string, stats: { [string]: number })
 	foot.Size = UDim2.new(1, 0, 0, 44)
 	foot.Position = UDim2.fromOffset(0, 276)
 	foot.RichText = true
-	foot.Text = `<font color="#c9a462">Ending {index} of {#E.Order}</font>` .. (if ending.Hint then `\n{ending.Hint}` else "\nThe best of them. Thank you for keeping the light.")
+	foot.Text = `<font color="#c9a462">Ending {index} of {#E.Order}</font>` .. (if ending.Hint then `\n{ending.Hint}` else "\nThe best of the three.")
 
 	local function fit()
 		local v = camera.ViewportSize

@@ -499,7 +499,7 @@ When your punch or harpoon lands, the server sends `HitConfirm` to you only, and
 Living through storm 20 plays a film (`EndingController`) and one of three endings picked by `EndingService` (`Config.Ending`): **The Long Dawn** (Tobias home, lens tempered, all three signal fires lit: the relief ship comes), **The Light Kept** (Tobias home, the rest left undone) and **Alone with the Light** (Tobias never found). The last card shows the run's numbers and a hint at what another ending needs. The ship is `ReplicatedStorage.Assets.ReliefShip` (built in Blender, `assets/nature`); the horn and theme are made by `assets/sfx/synth_ending.py`. Studio debug: `DebugEnding = "Dawn" | "Kept" | "Alone"` shows one straight away; `DebugCannotLose` with `DebugStartStorm = 20` plays the real thing.
 
 ## Harbor screen
-`LobbyHud` adds the player card (face, title, level, best storm, lights kept, daily bonus), the boat list with Join / Take buttons (`JoinBoat` remote), what's new (`Config.Lobby.News`) and turning tips (`Config.Lobby.Tips`) around the PLAY button.
+`LobbyHud` adds the player card (face, title, level, best storm, lights kept, the daily streak, the collection), a compact boat list with Join / Take buttons (`JoinBoat` remote) and turning tips (`Config.Lobby.Tips`) around the PLAY button.
 
 `tools/DressLobby.luau` fills the harbor in (`Lobby.Dressing`): a treeline and wooded hills, bushes, snags, boulders, pebbles and driftwood from the Nature meshes. The dusk lighting in `LobbyController.dusk()` is warmer where the sun lands and less of an orange wash; the boat signs are smaller and sit overhead.
 
@@ -517,6 +517,7 @@ The two chests are a Blender mesh (`ReplicatedStorage.Assets.SeaChest`, `assets/
 - **Daily chest streak** (`HarborService`, `Config.Lobby.Streak`): each day in a row pays more, day 7 the most, then it starts over; a missed day resets it. The harbor card shows the seven days.
 - **Collection** (`CollectionService`, `Config.Collection`): endings seen, most letters read in a run and every side job ever finished are saved in the profile, pay a bounty the first time, and unlock four earned titles.
 - **More to buy at the Locker**: the Oil Reserve perk, three lanterns and three titles.
+- **Friend referrals** (`ReferralService`, `Config.Referral`): the Invite button's invite carries the sender's id; when the invited player survives their first storm they get Brass and the sender is credited (paid next time they load in), with milestone bounties and an earned title. A Roblox friend in the crew gives +20% Brass. Studio debug: `DebugReferral`.
 - **Rejoin your crew** (`RejoinService`): a crew's reserved server is remembered in a MemoryStore map for 30 minutes; the harbor shows "Rejoin your crew" to anyone who dropped out. Cannot be tested in Studio.
 
 ## Syncing scripts into Studio without retyping
