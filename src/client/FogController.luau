@@ -28,6 +28,7 @@ local function getAtmosphere(): Atmosphere
 	return atmosphere
 end
 
+local forced: string? = nil
 local function apply(phase: string, instant: boolean, overrideSeconds: number?)
 	local look = (Config.PhaseLook :: any)[phase]
 	if phase == "Storm" then
@@ -128,8 +129,18 @@ local function apply(phase: string, instant: boolean, overrideSeconds: number?)
 end
 
 local function current(): string
+	if forced then
+		return forced
+	end
 	local phase = StormState.get():GetAttribute("Phase")
 	return if typeof(phase) == "string" then phase else "Calm"
+end
+
+-- Force(phase) shows that phase's look whatever the storm is doing (the ending film);
+-- Force(nil) goes back to the real one.
+function FogController.Force(phase: string?)
+	forced = phase
+	apply(current(), false, 3)
 end
 
 -- Hold(true) stops the phase look from changing anything; Hold(false) snaps back to it.

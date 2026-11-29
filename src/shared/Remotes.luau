@@ -35,6 +35,7 @@ local EVENT_NAMES = {
 	"Trade", -- client -> server: (itemId: string) buy from the trader
 	"Traded", -- server -> client: (buyer: Player, itemId: string) someone traded for something
 	"OpenJournal", -- server -> client: () open the journal (the job board's prompt)
+	"Ending", -- server -> client: (id: string, stats: { [string]: number }) the run is won: play the ending
 	"Dialogue", -- server -> client: (speaker: string, lines: { string }) someone speaks to you
 }
 

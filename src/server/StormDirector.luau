@@ -238,10 +238,9 @@ local function loop()
 		runFinishedEvent:Fire(won)
 		if won then
 			currentPhase = "Won"
-			phaseEndsAt = now() + 30
+			phaseEndsAt = now() + Config.Ending.Seconds
 			publish()
-			Remotes.notify(nil, `You kept the light burning through {Config.MaxStorms} storms!`, "Good")
-			task.wait(30)
+			task.wait(Config.Ending.Seconds)
 			if runEndedHandler and runEndedHandler(true) then
 				return
 			end
@@ -272,6 +271,9 @@ end
 function StormDirector.EndRun(reason: string)
 	if lostReason or currentPhase == "Lost" or currentPhase == "Won" then
 		return
+	end
+	if RunService:IsStudio() and Workspace:GetAttribute("DebugCannotLose") == true then
+		return -- testing the ending
 	end
 	lostReason = reason
 	Remotes.notify(nil, reason, "Alarm")

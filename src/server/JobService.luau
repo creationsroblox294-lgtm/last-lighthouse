@@ -6,6 +6,7 @@
 -- SharedState "Jobs" (read by JournalController):
 --   <Id>        progress so far          <Id>_State   0 not here yet, 1 open, 2 done
 --   Bottles     letters found            Seen_<LandmarkId> = true
+--   Beacons     signal fires burning (they decide the ending, see EndingService)
 -- Progress comes from:
 --   Rewards.Earned    Kill, Repair, Craft, Trade, Catch, Forage, MineOre, MineCrystal
 --   Storage           every time a storage count goes up (Store)
@@ -149,6 +150,13 @@ end
 
 local function setLit(bowl: BasePart, lit: boolean)
 	bowl:SetAttribute("Lit", lit)
+	local count = 0
+	for _, other in beacons do
+		if other:GetAttribute("Lit") == true then
+			count += 1
+		end
+	end
+	state:SetAttribute("Beacons", count) -- the ending looks at this
 	for _, d in bowl:GetDescendants() do
 		if d:IsA("ParticleEmitter") or d:IsA("PointLight") then
 			d.Enabled = lit

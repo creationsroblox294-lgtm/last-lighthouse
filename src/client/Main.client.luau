@@ -36,6 +36,7 @@ local HitFeelController = require(script.Parent:WaitForChild("HitFeelController"
 local TraderController = require(script.Parent:WaitForChild("TraderController"))
 local QuestController = require(script.Parent:WaitForChild("QuestController"))
 local JournalController = require(script.Parent:WaitForChild("JournalController"))
+local EndingController = require(script.Parent:WaitForChild("EndingController"))
 
 FogController.Start()
 LightController.Start()
@@ -57,6 +58,7 @@ HitFeelController.Start()
 TraderController.Start()
 QuestController.Start()
 JournalController.Start()
+EndingController.Start()
 task.spawn(IntroController.Start)
 
 -- Preload the tool meshes (Harpoon, Hammer, Flare) so they don't pop in on first equip

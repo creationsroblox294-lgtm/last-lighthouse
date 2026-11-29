@@ -506,6 +506,57 @@ Config.Jobs = {
 	TrackerLines = 3, -- how many open jobs the on-screen tracker lists
 }
 
+---------------------------------------------------------------------------
+-- The ending (EndingService, EndingController). Living through every storm plays a short film
+-- and one of three endings, decided by what the crew did on the way:
+--   Dawn    Tobias home, the lens tempered and all three signal fires burning: a ship comes
+--   Kept    Tobias home, but the lens or the fires were left: nobody comes, you stay as keepers
+--   Alone   Tobias never found: the light is kept, by people who do not know how long it will last
+-- Each line is shown over one shot of the film. `Hint` tells the crew what another ending needs.
+---------------------------------------------------------------------------
+Config.Ending = {
+	Seconds = 52, -- how long the "Won" phase lasts (the film is ~44 s, then the last card holds)
+	ShotSeconds = 9, -- each of the four shots
+	ShipFrom = Vector3.new(-760, 0, -1080), -- the relief ship comes in from the north-west...
+	ShipTo = Vector3.new(-104, 0, -566), -- ...and heaves to off the old dock
+	Sounds = {
+		Horn = "rbxassetid://102757941388192",
+		Theme = "rbxassetid://136717711892147",
+	},
+	Order = { "Alone", "Kept", "Dawn" },
+	Endings = {
+		Dawn = {
+			Name = "The Long Dawn",
+			Lines = {
+				"The last storm broke against the light, and did not rise again.",
+				"On the far hills the signal fires were still burning. Out past the fog, somebody saw them.",
+				"Tobias stayed with the lamp. He said it had only ever needed someone who would not let it go out.",
+				"You went home. Behind you, the light kept turning.",
+			},
+		},
+		Kept = {
+			Name = "The Light Kept",
+			Lines = {
+				"The last storm broke against the light, and did not rise again.",
+				"The fog went out with the tide. The sea was empty in every direction.",
+				"No boat came. Nobody out there knew there was anyone left to come for.",
+				"So you stayed, and Tobias taught you the lamp. There are worse things to be than keepers.",
+			},
+			Hint = "Temper the lens and light all three signal fires, and someone may see you.",
+		},
+		Alone = {
+			Name = "Alone with the Light",
+			Lines = {
+				"The last storm broke against the light, and did not rise again.",
+				"The fog went out with the tide. The sea was empty in every direction.",
+				"Maren still watches the hills to the east. Whatever went into the Scar never came back out.",
+				"You kept the light burning. Nobody was left who could tell you how long it would last.",
+			},
+			Hint = "The man who knows the lamp is still down in the Scar.",
+		},
+	},
+}
+
 -- The Scar and its cave (tools/BuildRavine.luau carves it, tools/BuildCampAndCave.luau dresses it).
 -- Ore and crystal nodes are models in Map.Cave.Nodes with a "Node" attribute.
 Config.Cave = {
@@ -636,14 +687,14 @@ Config.PhaseLook = {
 		FogHaze = 1.8,
 		FogColor = Color3.fromRGB(206, 178, 158),
 	},
-	Won = {
-		ClockTime = 9.5,
-		Brightness = 2.8,
-		Exposure = 0.15,
-		Ambient = Color3.fromRGB(120, 120, 114),
-		FogDensity = 0.2,
-		FogHaze = 0.4,
-		FogColor = Color3.fromRGB(196, 204, 212),
+	Won = { -- the first clear sunrise: low gold light, the fog gone
+		ClockTime = 7.3,
+		Brightness = 2.6,
+		Exposure = 0.2,
+		Ambient = Color3.fromRGB(128, 112, 100),
+		FogDensity = 0.1,
+		FogHaze = 0,
+		FogColor = Color3.fromRGB(236, 206, 172),
 	},
 	Lost = {
 		ClockTime = 19.4,
