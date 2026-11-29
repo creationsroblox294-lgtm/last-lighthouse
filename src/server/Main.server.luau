@@ -51,6 +51,11 @@ local function showWorld(mode: GameMode.Mode)
 	end
 end
 
+-- Put the right world in Workspace before anything below can yield (DataService asks the
+-- data store a question first): a player who arrives in that gap must spawn in the right place.
+local mode = GameMode.Resolve()
+showWorld(mode)
+
 -- Saved progress and the core loop run on every server (the Locker is in the harbor)
 local DataService = require(Server:WaitForChild("DataService"))
 local KeeperService = require(Server:WaitForChild("KeeperService"))
@@ -60,7 +65,6 @@ require(Server:WaitForChild("ShopService")).Start() -- game passes and products 
 require(Server:WaitForChild("CollectionService")).Start() -- what a keeper has done across every run
 require(Server:WaitForChild("RejoinService")).Start() -- getting back to a crew after a dropped connection
 
-local mode = GameMode.Resolve()
 if mode == "Lobby" then
 	showWorld("Lobby")
 	GameMode.Set("Lobby")

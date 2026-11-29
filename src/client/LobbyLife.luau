@@ -129,6 +129,12 @@ function LobbyLife.Start(lobby: Instance): () -> ()
 					d.Enabled = open
 				end
 			end
+			-- the coins are gone once you have had them
+			for _, d in (chest :: Instance):GetDescendants() do
+				if d:IsA("BasePart") and d.Name == "Coins" then
+					d.LocalTransparencyModifier = if open then 0 else 1
+				end
+			end
 		end
 		table.insert(connections, player:GetAttributeChangedSignal(attribute):Connect(refresh))
 		table.insert(connections, body.DescendantAdded:Connect(function()

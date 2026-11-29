@@ -505,6 +505,8 @@ Living through storm 20 plays a film (`EndingController`) and one of three endin
 
 **Things to do in the harbor** (`tools/BuildLobbyLife.luau` builds `Lobby.Life`; `HarborService` and `LobbyLife` run it): a three-stall market and five people to talk to (`Config.Lobby.Folk`), a daily chest by the spawn and a one-time chest hidden on the north headland (claims live in the profile's `Redeemed` set), a lookout tower with a ladder and a telescope trained on the lighthouse, the supply steamer at anchor, strings of lights, benches by the fire, beached boats and lobster pots. `tools/PolishHarbor.luau` adds porches, woodpiles, chimney smoke and window light to the huts and fenders to the dock.
 
+The two chests are a Blender mesh (`ReplicatedStorage.Assets.SeaChest`, `assets/nature/SeaChest.fbx`); run `tools/PlaceChests.luau` after `BuildLobbyLife` to put it back. The daily chest stands open, heaped with coins until you have opened it that day.
+
 ## The Harbor Store (Robux)
 `Config.Shop` lists the game passes and developer products; `ShopService` checks ownership and grants receipts, `ShopController` is the store window (Shop button in the harbor, or the shopkeeper at the kiosk built by `tools/BuildShopKiosk.luau`). Passes become `Pass_<Key>` player attributes: Double Brass (`KeeperService.Award`), Well-Stocked Boat (storage at storm 1), Bigger Pack (`ResourceService`), VIP Keeper (daily chest 100, gold glow). Products: two Brass bundles, Fireworks, Foghorn. **Every `Id` is 0 until the passes and products are created on the Creator Dashboard**; players see "Soon", and in Studio the button pretend-buys so it can be tested.
 
