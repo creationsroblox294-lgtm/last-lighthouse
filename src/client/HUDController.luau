@@ -384,7 +384,7 @@ function HUDController.Start()
 				tierShown = true
 			end
 		end
-		tierBadge.Visible = tierShown
+		tierBadge.Visible = false and tierShown -- the old badge art is retired: the title's colour says how bad the storm is
 		stormLabel.Text = title
 		phaseLabel.Text = if storm:GetAttribute("Holding") == true then "Drive off the Tide Caller!" else (PHASE_TEXT[phaseName] or phaseName)
 		phaseLabel.TextColor3 = color
@@ -494,7 +494,7 @@ function HUDController.Start()
 			end
 			bannerHolder.Visible = banner.Text ~= ""
 			bannerSkin.Image = skinImage
-			emblem.Visible = emblemImage ~= nil
+			emblem.Visible = false and emblemImage ~= nil -- the old emblem art is retired: the banner says it
 			if emblemImage then
 				emblem.Image = emblemImage
 			end

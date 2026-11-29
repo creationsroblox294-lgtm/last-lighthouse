@@ -324,7 +324,7 @@ Config.Intro = {
 -- Minimap (MinimapController): a top-down render of the island (tools/stitch_map.py).
 -- The image covers the world square MinX..MinX+Span, MinZ..MinZ+Span, north (-Z) up.
 Config.Minimap = {
-	Image = "rbxassetid://104506668850944",
+	Image = "rbxassetid://114167445084131", -- assets/ui4/IslandMap.png (with the Scar; tools/stitch_map.py)
 	ImageSize = 1024, -- pixels
 	MinX = -1050,
 	MinZ = -900,

@@ -183,7 +183,7 @@ function MinimapController.Start()
 	ring.Parent = port
 	port.Parent = mini
 	-- the map picture is a bright render: mute it to sit with the world
-	disc.ImageColor3 = Color3.fromRGB(122, 132, 128)
+	disc.ImageColor3 = Color3.fromRGB(208, 210, 204) -- the new map is already muted
 	disc.BackgroundColor3 = Color3.fromRGB(16, 30, 36)
 
 	local miniMates = Instance.new("Folder")

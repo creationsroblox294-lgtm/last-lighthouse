@@ -15,7 +15,7 @@ from scipy.ndimage import map_coordinates
 src = sys.argv[1] if len(sys.argv) > 1 else "."
 out = sys.argv[2] if len(sys.argv) > 2 else "IslandMap.png"
 
-W, H = 1528, 882
+W, H = Image.open(f"{src}/tile_a.jpg").size  # whatever size Studio's window was
 F = (H / 2) / math.tan(math.radians(45 / 2))
 DIST = 1000 - 8  # camera height above the average ground
 COLS = [-500, 500]
@@ -49,20 +49,20 @@ for (r, c), (cx, cz, im) in tiles.items():
 from scipy.ndimage import distance_transform_edt, binary_opening
 
 r_, g_, b_ = outimg[..., 0], outimg[..., 1], outimg[..., 2]
-land = ~((b_ - r_ > 60) & (g_ - r_ > 30))
+land = ~((b_ - r_ > 45) & (b_ > g_))  # the sea is the only thing bluer than it is green
 land = binary_opening(land, iterations=1)  # drop single-pixel specks
 water = ~land
 dist = distance_transform_edt(water) * SPAN / N  # studs from the shore
 t = np.clip(dist / 260.0, 0, 1)[..., None]
-shallow = np.array([70, 215, 220], np.float32)
-deep = np.array([18, 96, 170], np.float32)
+shallow = np.array([70, 128, 140], np.float32)  # a cold northern sea, like the game's
+deep = np.array([24, 58, 82], np.float32)
 sea = shallow * (1 - t) + deep * t
 foam = np.clip(1 - dist / 6.0, 0, 1)[..., None] * 0.6
-sea = sea * (1 - foam) + np.array([235, 250, 250], np.float32) * foam
+sea = sea * (1 - foam) + np.array([200, 214, 214], np.float32) * foam
 outimg = np.where(water[..., None], sea, outimg)
 
 img = Image.fromarray(np.clip(outimg, 0, 255).astype(np.uint8))
-img = ImageEnhance.Color(img).enhance(1.25)
+img = ImageEnhance.Color(img).enhance(0.92)
 img = ImageEnhance.Contrast(img).enhance(1.08)
 img = img.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
 img.save(out)

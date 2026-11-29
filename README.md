@@ -486,7 +486,7 @@ When your punch or harpoon lands, the server sends `HitConfirm` to you only, and
 - `tools/RealismPass.luau` swapped every blocky tree, bush, rock, log and flower for those meshes (the `Trunk` part stays as an invisible collider; `Leaves` is still the foliage part's name), and retuned terrain colours, water, clouds, shadows and colour grading. Bark, rock, driftwood and sailcloth are AI-generated PBR MaterialVariants (`MaterialService.AssistantMaterials`).
 - `Config.PhaseLook` is now an overcast afternoon / dusk / storm night; `Config.StormLookGrounding` pulls the 30 storm looks toward that palette (they keep their colour, the night stays dark).
 - The safe circle is a low shimmer along the ground instead of a 70-stud wall of light.
-- Not redone yet: the minimap picture (it still shows the old island, without the Scar).
+- The minimap picture was re-shot (assets/ui4/IslandMap.png, with the Scar) and the old storm-tier badge and win/lose emblem art are retired.
 
 ## UI
 - `UISkin` draws everything in code now: dark glass panels with a hairline edge and a thin brass line, flat buttons, slim bars, plain banners. Old callers are unchanged.
@@ -510,6 +510,12 @@ Living through storm 20 plays a film (`EndingController`) and one of three endin
 
 ## The first night (the first five minutes)
 `FirstNightService` gives storm 1 three beats (`Config.FirstNight`): about 40 seconds after the intro a tall figure stands at the tree line where the crew is looking, vanishes when anyone gets close and leaves a bottle with the keeper's first letter; 20 seconds into the first storm the lamp gutters and it is standing just outside the light; at dawn Maren asks if you saw it and sends you to her. `FirstNightController` does the sting and the dark. Studio debug: `DebugFirstNight = "Watcher" | "Blackout" | "Dawn"`.
+
+## Retention
+- **Daily chest streak** (`HarborService`, `Config.Lobby.Streak`): each day in a row pays more, day 7 the most, then it starts over; a missed day resets it. The harbor card shows the seven days.
+- **Collection** (`CollectionService`, `Config.Collection`): endings seen, most letters read in a run and every side job ever finished are saved in the profile, pay a bounty the first time, and unlock four earned titles.
+- **More to buy at the Locker**: the Oil Reserve perk, three lanterns and three titles.
+- **Rejoin your crew** (`RejoinService`): a crew's reserved server is remembered in a MemoryStore map for 30 minutes; the harbor shows "Rejoin your crew" to anyone who dropped out. Cannot be tested in Studio.
 
 ## Syncing scripts into Studio without retyping
 `tools/SyncFromImage.luau` reads script sources out of a PNG (pixels = JSON of sources) that was uploaded as a Decal, and sets each script's Source. Claude packs the changed files with its `pack.py`, uploads the image through Open Cloud, and runs the loader with the decal id.
