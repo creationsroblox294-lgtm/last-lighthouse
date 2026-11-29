@@ -508,5 +508,8 @@ Living through storm 20 plays a film (`EndingController`) and one of three endin
 ## The Harbor Store (Robux)
 `Config.Shop` lists the game passes and developer products; `ShopService` checks ownership and grants receipts, `ShopController` is the store window (Shop button in the harbor, or the shopkeeper at the kiosk built by `tools/BuildShopKiosk.luau`). Passes become `Pass_<Key>` player attributes: Double Brass (`KeeperService.Award`), Well-Stocked Boat (storage at storm 1), Bigger Pack (`ResourceService`), VIP Keeper (daily chest 100, gold glow). Products: two Brass bundles, Fireworks, Foghorn. **Every `Id` is 0 until the passes and products are created on the Creator Dashboard**; players see "Soon", and in Studio the button pretend-buys so it can be tested.
 
+## The first night (the first five minutes)
+`FirstNightService` gives storm 1 three beats (`Config.FirstNight`): about 40 seconds after the intro a tall figure stands at the tree line where the crew is looking, vanishes when anyone gets close and leaves a bottle with the keeper's first letter; 20 seconds into the first storm the lamp gutters and it is standing just outside the light; at dawn Maren asks if you saw it and sends you to her. `FirstNightController` does the sting and the dark. Studio debug: `DebugFirstNight = "Watcher" | "Blackout" | "Dawn"`.
+
 ## Syncing scripts into Studio without retyping
 `tools/SyncFromImage.luau` reads script sources out of a PNG (pixels = JSON of sources) that was uploaded as a Decal, and sets each script's Source. Claude packs the changed files with its `pack.py`, uploads the image through Open Cloud, and runs the loader with the decal id.

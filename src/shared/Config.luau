@@ -582,6 +582,26 @@ Config.Shop = {
 	},
 }
 
+---------------------------------------------------------------------------
+-- The first night (FirstNightService): what happens in a run's first five minutes, so a new
+-- player has a reason to see the second storm. Storm 1 only.
+--   1  WatcherAt seconds into the first calm (the intro takes about the first 40), a tall
+--      figure stands at the tree line. Walk at it (or wait) and it is gone, and where it
+--      stood there is a bottle with the last keeper's first letter.
+--   2  BlackoutAt seconds into the first storm the lamp gutters, and it is standing just
+--      outside the light.
+--   3  At dawn Maren asks whether you saw it, and sends you to her (the quest).
+---------------------------------------------------------------------------
+Config.FirstNight = {
+	WatcherAt = 78,
+	WatcherSeconds = 40, -- how long it waits to be found
+	VanishDistance = 26, -- it does not let anyone closer than this
+	Ring = { 56, 72 }, -- how far from the tower it stands (studs)
+	BlackoutAt = 20,
+	BlackoutSeconds = 2.4,
+	Sting = "rbxassetid://71717589973951",
+}
+
 -- The Scar and its cave (tools/BuildRavine.luau carves it, tools/BuildCampAndCave.luau dresses it).
 -- Ore and crystal nodes are models in Map.Cave.Nodes with a "Node" attribute.
 Config.Cave = {

@@ -59,6 +59,7 @@ HitFeelController.Start()
 TraderController.Start()
 QuestController.Start()
 JournalController.Start()
+require(script.Parent:WaitForChild("FirstNightController")).Start()
 EndingController.Start()
 task.spawn(IntroController.Start)
 

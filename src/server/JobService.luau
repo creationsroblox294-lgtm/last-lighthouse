@@ -186,14 +186,7 @@ local function setupWorld()
 						return
 					end
 					b.Parent = hidden
-					bottlesFound += 1
-					state:SetAttribute("Bottles", bottlesFound)
-					local letter = J.Letters[math.min(bottlesFound, #J.Letters)]
-					Remotes.event("Dialogue"):FireAllClients(`Letter {bottlesFound} of {#J.Letters}`, { `"{letter}"` })
-					if status.Letters ~= 1 then
-						Remotes.notify(nil, `{player.DisplayName} found a letter in a bottle. (J: journal)`, nil)
-					end
-					bump("Bottle", nil, 1)
+					JobService.FoundLetter(player, false)
 				end)
 			end
 		end
@@ -229,6 +222,30 @@ local function setupWorld()
 			Remotes.event("OpenJournal"):FireClient(player)
 		end)
 	end
+end
+
+-- A letter has been read. `extra` is for a bottle that is not one of the six on the beaches
+-- (the one the watcher leaves on the first night): a beach bottle is put away to keep it six.
+function JobService.FoundLetter(player: Player, extra: boolean)
+	if bottlesFound >= #J.Letters then
+		return
+	end
+	if extra and bottleHome then
+		for _, b in bottles do
+			if b.Parent == bottleHome then
+				b.Parent = hidden
+				break
+			end
+		end
+	end
+	bottlesFound += 1
+	state:SetAttribute("Bottles", bottlesFound)
+	local letter = J.Letters[math.min(bottlesFound, #J.Letters)]
+	Remotes.event("Dialogue"):FireAllClients(`Letter {bottlesFound} of {#J.Letters}`, { `"{letter}"` })
+	if status.Letters ~= 1 then
+		Remotes.notify(nil, `{player.DisplayName} found a letter in a bottle. (J: journal)`, nil)
+	end
+	bump("Bottle", nil, 1)
 end
 
 function JobService.Reset()
