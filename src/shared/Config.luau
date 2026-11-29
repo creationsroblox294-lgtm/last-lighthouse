@@ -931,6 +931,20 @@ Config.Lobby = {
 			{ "North", "Pots" }, { "DockHead", "Path" }, { "Path", "Hut" }, { "Fire", "Path" },
 		},
 	},
+	-- knots of townsfolk stood talking (LobbyFolk). One of them tells a story, the rest listen,
+	-- and every so often the whole lot of them fall about laughing.
+	Gossip = {
+		Groups = { -- harbor-space x, z; how many; how wide the ring
+			{ At = { 140, -5 }, Count = 4, Radius = 2.7 },
+			{ At = { 126, 66 }, Count = 3, Radius = 2.3 },
+		},
+		Chat = { 5, 11 }, -- seconds of talk between laughs
+		Laugh = { 2.6, 3.6 }, -- seconds a laugh lasts
+		Sounds = { 9114683409, 9119236754 }, -- Roblox's licensed library (Pro Sound Effects)
+		Volume = 0.35,
+		HearFrom = 60, -- studs
+	},
+	Greet = 11, -- studs: anyone standing about turns to look at you, and may lift a hand
 	Folk = { -- who you can talk to; each press of the prompt says the next line
 		OldSalt = {
 			Name = "Old Salt",
