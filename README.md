@@ -505,6 +505,8 @@ Living through storm 20 plays a film (`EndingController`) and one of three endin
 
 **Things to do in the harbor** (`tools/BuildLobbyLife.luau` builds `Lobby.Life`; `HarborService` and `LobbyLife` run it): a three-stall market and five people to talk to (`Config.Lobby.Folk`), a daily chest by the spawn and a one-time chest hidden on the north headland (claims live in the profile's `Redeemed` set), a lookout tower with a ladder and a telescope trained on the lighthouse, the supply steamer at anchor, strings of lights, benches by the fire, beached boats and lobster pots. `tools/PolishHarbor.luau` adds porches, woodpiles, chimney smoke and window light to the huts and fenders to the dock.
 
+**Townsfolk** (`LobbyFolk`, `Config.Lobby.Walkers`): seven figures walk the paths between the dock, market, fire and huts and stop a while at each. The figure is a Blender model in parts (`ReplicatedStorage.Assets.HarborFolk`, `assets/nature/HarborFolk.fbx`, set up by `tools/SetupHarborFolk.luau`); each is dressed differently and the walk and idle are driven in code on the client (no humanoids).
+
 The two chests are a Blender mesh (`ReplicatedStorage.Assets.SeaChest`, `assets/nature/SeaChest.fbx`); run `tools/PlaceChests.luau` after `BuildLobbyLife` to put it back. The daily chest stands open, heaped with coins until you have opened it that day.
 
 ## The Harbor Store (Robux)

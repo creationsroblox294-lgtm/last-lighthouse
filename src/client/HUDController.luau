@@ -366,7 +366,7 @@ function HUDController.Start()
 			elseif typeof(special) == "string" and special ~= "" and special ~= "Ordinary" then
 				-- the barometer only hints during the calm; the name is revealed at the warning
 				local t = StormTypes.Get(special)
-				title ..= if phaseName == "Calm" then " · ???" else ` · {string.upper(t.Name)}`
+				title ..= if phaseName == "Calm" then "" else ` · {string.upper(t.Name)}`
 			end
 		end
 		local color = PHASE_COLOR[phaseName] or Color3.new(1, 1, 1)

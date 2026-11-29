@@ -113,7 +113,7 @@ for i, at in BEACONS do
 end
 
 -- Job board at the trader's camp ----------------------------------------------
-local BOARD = Vector3.new(44, 0, 186) -- a few steps from Maren's fire, facing it
+local BOARD = Vector3.new(48, 0, 208) -- a few steps from Maren's fire, facing it, clear of her sign
 local by = ground(BOARD.X, BOARD.Z) or 10
 local board = Instance.new("Model"); board.Name = "Board"
 local facing = CFrame.lookAt(Vector3.new(BOARD.X, by, BOARD.Z), Vector3.new(30, by, 196))

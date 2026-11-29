@@ -28,6 +28,7 @@ local Remotes = require(Shared:WaitForChild("Remotes"))
 local UISkin = require(script.Parent:WaitForChild("UISkin"))
 local LobbyHud = require(script.Parent:WaitForChild("LobbyHud"))
 local LobbyLife = require(script.Parent:WaitForChild("LobbyLife"))
+local LobbyFolk = require(script.Parent:WaitForChild("LobbyFolk"))
 
 local LobbyController = {}
 
@@ -565,6 +566,7 @@ function LobbyController.Start()
 	local boatFolder = lobby:WaitForChild("Boats")
 	table.insert(restore, LobbyHud.Start(ui.gui, ui.hint, (ui :: any).play, boatFolder))
 	table.insert(restore, LobbyLife.Start(lobby))
+	table.insert(restore, LobbyFolk.Start(lobby))
 	for _, m in boatFolder:GetChildren() do
 		if m:IsA("Model") then
 			local hull = m:FindFirstChild("Hull")

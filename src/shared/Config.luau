@@ -913,6 +913,24 @@ Config.Lobby = {
 	Streak = { 40, 50, 60, 75, 90, 110, 300 },
 	SecretChest = 150, -- Brass, once ever: the chest hidden on the north headland
 	TelescopeSeconds = 7,
+	-- townsfolk who walk about the harbor (LobbyFolk). Nodes are harbor-space x, z; they walk
+	-- the edges between them and stop a while at each.
+	Walkers = {
+		Count = 7,
+		Speed = 4.6, -- studs a second
+		Pause = { 2, 8 }, -- seconds stood at a node
+		Nodes = {
+			DockHead = { 113, 2 }, Bend = { 126, -14 }, DockMid = { 58, 1.5 }, DockEnd = { -12, -1.5 },
+			Store = { 119, -34 }, Market = { 117, -84 }, MarketFar = { 116, -110 }, Lookout = { 110, -126 },
+			Fire = { 128, 16 }, North = { 112, 52 }, Pots = { 110, 82 },
+			Path = { 150, 6 }, Hut = { 184, 8 },
+		},
+		Edges = {
+			{ "DockHead", "DockMid" }, { "DockMid", "DockEnd" }, { "DockHead", "Bend" }, { "Bend", "Store" }, { "Store", "Market" },
+			{ "Market", "MarketFar" }, { "MarketFar", "Lookout" }, { "DockHead", "Fire" }, { "Fire", "North" },
+			{ "North", "Pots" }, { "DockHead", "Path" }, { "Path", "Hut" }, { "Fire", "Path" },
+		},
+	},
 	Folk = { -- who you can talk to; each press of the prompt says the next line
 		OldSalt = {
 			Name = "Old Salt",
