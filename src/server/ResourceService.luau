@@ -115,7 +115,8 @@ end
 local function packSize(player: Player): number
 	local tier = player:GetAttribute("Own_DeepPockets")
 	local extra = player:GetAttribute("PackBonus") -- the trader's Canvas Satchel
-	return R.BackpackSize + (if typeof(tier) == "number" then tier * POCKETS_PER_TIER else 0) + (if typeof(extra) == "number" then extra else 0)
+	local pass = if player:GetAttribute("Pass_BiggerPack") == true then Config.Shop.PackBonus else 0 -- the Bigger Pack pass
+	return R.BackpackSize + (if typeof(tier) == "number" then tier * POCKETS_PER_TIER else 0) + (if typeof(extra) == "number" then extra else 0) + pass
 end
 
 -- The kind the player picked up last, or any kind they have (nil when the backpack is empty)

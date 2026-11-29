@@ -557,6 +557,31 @@ Config.Ending = {
 	},
 }
 
+---------------------------------------------------------------------------
+-- The Harbor Store (ShopService, ShopController, the kiosk in Lobby.Life.Shop).
+-- Passes are bought once and kept; Products can be bought again and again.
+-- Id is the game pass / developer product id from the Creator Dashboard. While it is 0 the
+-- item shows as "Soon" to players (in Studio the Buy button pretend-buys it, for testing).
+-- Price is only what the card shows before Roblox answers with the real price.
+---------------------------------------------------------------------------
+Config.Shop = {
+	PackBonus = 10, -- Bigger Pack: extra backpack slots
+	VipDailyChest = 100, -- VIP Keeper: what the daily chest pays (40 without)
+	Stocked = { Wood = 12, Oil = 4, Fish = 4 }, -- Well-Stocked Boat: in storage at the start of a run
+	Passes = {
+		{ Key = "DoubleBrass", Id = 0, Price = 249, Name = "Double Brass", Icon = "Brass", Text = "Earn twice the Brass from everything, forever." },
+		{ Key = "StockedBoat", Id = 0, Price = 299, Name = "Well-Stocked Boat", Icon = "Wood", Text = "Your crew starts every run with 12 wood, 4 oil and 4 fish in storage." },
+		{ Key = "BiggerPack", Id = 0, Price = 149, Name = "Bigger Pack", Icon = "Backpack", Text = "Carry 10 more in your backpack on every run." },
+		{ Key = "VIP", Id = 0, Price = 199, Name = "VIP Keeper", Icon = "LampFlame", Text = "A gold glow at your feet, and the daily chest pays 100 Brass." },
+	},
+	Products = {
+		{ Key = "Brass500", Id = 0, Price = 49, Name = "Purse of Brass", Icon = "Brass", Text = "500 Brass for the Locker.", Brass = 500 },
+		{ Key = "Brass2500", Id = 0, Price = 199, Name = "Chest of Brass", Icon = "Brass", Text = "2,500 Brass for the Locker.", Brass = 2500 },
+		{ Key = "Fireworks", Id = 0, Price = 19, Name = "Fireworks", Icon = "LampFlame", Text = "Set off a volley over your head. Everyone sees it." },
+		{ Key = "Foghorn", Id = 0, Price = 9, Name = "Foghorn", Icon = "WhaleOil", Text = "Sound the ship's horn at everyone nearby." },
+	},
+}
+
 -- The Scar and its cave (tools/BuildRavine.luau carves it, tools/BuildCampAndCave.luau dresses it).
 -- Ore and crystal nodes are models in Map.Cave.Nodes with a "Node" attribute.
 Config.Cave = {

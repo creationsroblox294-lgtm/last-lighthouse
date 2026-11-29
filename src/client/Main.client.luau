@@ -8,6 +8,7 @@ local GameMode = require(Shared:WaitForChild("GameMode"))
 require(script.Parent:WaitForChild("Typography")).Start()
 -- the core loop's Brass counter and Keeper's Locker work in the harbor and on the island
 require(script.Parent:WaitForChild("KeeperController")).Start()
+require(script.Parent:WaitForChild("ShopController")).Start() -- the Harbor Store
 if GameMode.Wait() == "Lobby" then
 	local LobbyController = require(script.Parent:WaitForChild("LobbyController"))
 	LobbyController.Start()

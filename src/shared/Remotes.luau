@@ -32,6 +32,8 @@ local EVENT_NAMES = {
 	"RedeemCode", -- client -> server: (code: string) redeem a code for Brass
 	"HitConfirm", -- server -> attacker: (at: Vector3, target: Instance?, damage: number, killed: boolean, weapon: string) your hit landed
 	"QuickPlay", -- client -> server: () the big PLAY button: put me on the best boat
+	"ShopBuy", -- client -> server: (itemId: string) Studio only: pretend-buy an item that has no product id yet
+	"ShopFx", -- server -> client: (kind: string, at: Vector3, who: string) fireworks and the foghorn
 	"JoinBoat", -- client -> server: (boatName: string) the harbor's boat list: put me on that boat
 	"Trade", -- client -> server: (itemId: string) buy from the trader
 	"Traded", -- server -> client: (buyer: Player, itemId: string) someone traded for something

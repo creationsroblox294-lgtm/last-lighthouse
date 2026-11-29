@@ -254,6 +254,9 @@ function KeeperService.Award(player: Player, amount: number, reason: string)
 		return
 	end
 	local bonus = 1 + tierOf(profile, "OldSalt") * perks.OldSalt.PerTier / 100
+	if player:GetAttribute("Pass_DoubleBrass") == true then
+		bonus *= 2 -- the Double Brass pass (ShopService)
+	end
 	local paid = math.floor(amount * bonus + 0.5)
 	profile.Brass += paid
 	profile.BrassEarned += paid

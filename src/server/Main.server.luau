@@ -56,6 +56,7 @@ local DataService = require(Server:WaitForChild("DataService"))
 local KeeperService = require(Server:WaitForChild("KeeperService"))
 DataService.Start()
 KeeperService.Start()
+require(Server:WaitForChild("ShopService")).Start() -- game passes and products work in the harbor and on the island
 
 local mode = GameMode.Resolve()
 if mode == "Lobby" then

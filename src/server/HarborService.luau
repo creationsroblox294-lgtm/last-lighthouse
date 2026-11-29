@@ -74,7 +74,8 @@ function HarborService.Start()
 	local dailyBody = daily and daily:FindFirstChild("Body")
 	if dailyBody and dailyBody:IsA("BasePart") and not dailyBody:FindFirstChild("ChestPrompt") then
 		addPrompt(dailyBody, "Open", "Daily chest", 0.4, function(player)
-			claim(player, dayKey(), Config.Lobby.DailyChest, "Daily chest")
+			local amount = if player:GetAttribute("Pass_VIP") == true then Config.Shop.VipDailyChest else Config.Lobby.DailyChest
+			claim(player, dayKey(), amount, "Daily chest")
 		end)
 	end
 	local secret = life:FindFirstChild("SecretChest")
