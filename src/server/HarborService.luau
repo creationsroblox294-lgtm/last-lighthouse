@@ -1,9 +1,10 @@
 --!strict
 -- HarborService: the two chests in the harbor (Workspace.Lobby.Life, tools/BuildLobbyLife.luau).
---   DailyChest   Config.Lobby.DailyChest Brass once a day (UTC)
+--   DailyChest   once a day (UTC); each day in a row pays more (Config.Lobby.Streak), day 7 the
+--                most, then it starts over. A missed day goes back to day 1.
 --   SecretChest  Config.Lobby.SecretChest Brass once ever
 -- What a player has claimed is kept in their profile's Redeemed set (the same place codes go),
--- under "Chest:Secret" and "Chest:Day:<day number>". The player attributes DailyChestOpen and
+-- under "Chest:Secret"; the daily streak has its own profile fields. DailyChestOpen and
 -- SecretChestOpen tell LobbyLife which chests still have something in them.
 
 local Players = game:GetService("Players")
@@ -18,8 +19,16 @@ local KeeperService = require(script.Parent:WaitForChild("KeeperService"))
 local HarborService = {}
 local busy: { [Player]: boolean } = {}
 
-local function dayKey(): string
-	return "Chest:Day:" .. math.floor(os.time() / 86400)
+local function today(): number
+	return math.floor(os.time() / 86400)
+end
+
+-- which day of the seven the chest would pay next
+local function nextDay(profile: any): number
+	if profile.StreakDay == today() - 1 or profile.StreakDay == today() then
+		return if profile.StreakDay == today() then math.max(profile.Streak, 1) else profile.Streak % #Config.Lobby.Streak + 1
+	end
+	return 1
 end
 
 local function publish(player: Player)
@@ -27,8 +36,30 @@ local function publish(player: Player)
 	if not profile then
 		return
 	end
-	player:SetAttribute("DailyChestOpen", profile.Redeemed[dayKey()] ~= true)
+	player:SetAttribute("DailyChestOpen", profile.StreakDay ~= today())
+	player:SetAttribute("ChestStreak", nextDay(profile)) -- LobbyHud's row of seven
+	player:SetAttribute("StreakBest", profile.StreakBest)
 	player:SetAttribute("SecretChestOpen", profile.Redeemed["Chest:Secret"] ~= true)
+end
+
+local function claimDaily(player: Player)
+	local profile = DataService.GetProfile(player)
+	if not profile or busy[player] or profile.StreakDay == today() then
+		return
+	end
+	busy[player] = true
+	local day = nextDay(profile)
+	profile.Streak = day
+	profile.StreakDay = today()
+	profile.StreakBest = math.max(profile.StreakBest, day)
+	local amount = Config.Lobby.Streak[day] or Config.Lobby.DailyChest
+	if player:GetAttribute("Pass_VIP") == true then
+		amount *= Config.Shop.VipChestMultiplier
+	end
+	KeeperService.Award(player, amount, `Daily chest, day {day}`)
+	DataService.Changed(player)
+	publish(player)
+	busy[player] = nil
 end
 
 local function claim(player: Player, key: string, amount: number, reason: string)
@@ -37,13 +68,6 @@ local function claim(player: Player, key: string, amount: number, reason: string
 		return
 	end
 	busy[player] = true
-	if string.sub(key, 1, 10) == "Chest:Day:" then
-		for old in profile.Redeemed do -- yesterday's marks are no use to anyone
-			if string.sub(old, 1, 10) == "Chest:Day:" and old ~= key then
-				profile.Redeemed[old] = nil
-			end
-		end
-	end
 	profile.Redeemed[key] = true
 	KeeperService.Award(player, amount, reason)
 	DataService.Changed(player)
@@ -74,8 +98,7 @@ function HarborService.Start()
 	local dailyBody = daily and daily:FindFirstChild("Body")
 	if dailyBody and dailyBody:IsA("BasePart") and not dailyBody:FindFirstChild("ChestPrompt") then
 		addPrompt(dailyBody, "Open", "Daily chest", 0.4, function(player)
-			local amount = if player:GetAttribute("Pass_VIP") == true then Config.Shop.VipDailyChest else Config.Lobby.DailyChest
-			claim(player, dayKey(), amount, "Daily chest")
+			claimDaily(player)
 		end)
 	end
 	local secret = life:FindFirstChild("SecretChest")

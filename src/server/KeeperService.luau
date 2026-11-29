@@ -65,6 +65,22 @@ local function titleUnlocked(profile: Profile, t: any): boolean
 		return profile.BestStorm >= t.BestStorm
 	elseif t.RunsWon then
 		return profile.RunsWon >= t.RunsWon
+	elseif t.Stat then -- the collection and the daily streak (CollectionService publishes the same numbers)
+		local value = 0
+		if t.Stat == "ColLetters" then
+			value = profile.Letters
+		elseif t.Stat == "StreakBest" then
+			value = profile.StreakBest
+		elseif t.Stat == "ColEndings" then
+			for _ in profile.Endings do
+				value += 1
+			end
+		elseif t.Stat == "ColJobs" then
+			for _ in profile.JobsDone do
+				value += 1
+			end
+		end
+		return value >= t.Need
 	end
 	return true
 end
@@ -334,6 +350,17 @@ local function onRunReset()
 	-- Ship's Stores: everyone who owns it brings supplies into the crew's storage
 	local ResourceService = require(script.Parent:WaitForChild("ResourceService")) :: any
 	local wood, scrap = 0, 0
+	local oil = 0
+	for _, player in Players:GetPlayers() do
+		local profile = DataService.GetProfile(player)
+		oil += profile and tierOf(profile, "OilReserve") or 0
+	end
+	if oil > 0 then
+		task.delay(1.2, function()
+			ResourceService.AddStorage("Oil", oil)
+			Remotes.notify(nil, `Oil Reserve: the crew brought {oil} oil.`, "Good")
+		end)
+	end
 	for _, player in Players:GetPlayers() do
 		local profile = DataService.GetProfile(player)
 		local tier = profile and tierOf(profile, "HeadStart") or 0

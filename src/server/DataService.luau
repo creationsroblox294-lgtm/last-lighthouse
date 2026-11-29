@@ -33,6 +33,12 @@ export type Profile = {
 	Lantern: string, -- "" = none
 	DailyDay: number, -- UTC day number of the last daily bonus
 	Redeemed: { [string]: boolean }, -- codes already used
+	Streak: number, -- daily chest: which day of the seven was opened last
+	StreakDay: number, -- UTC day number the daily chest was last opened
+	StreakBest: number, -- longest run of days in a row
+	Letters: number, -- the most keeper's letters read in one run
+	Endings: { [string]: boolean }, -- endings seen
+	JobsDone: { [string]: boolean }, -- side jobs ever finished
 	Version: number,
 }
 
@@ -54,6 +60,12 @@ local function defaultProfile(): Profile
 		Lantern = "",
 		DailyDay = 0,
 		Redeemed = {},
+		Streak = 0,
+		StreakDay = 0,
+		StreakBest = 0,
+		Letters = 0,
+		Endings = {},
+		JobsDone = {},
 		Version = 2,
 	}
 end

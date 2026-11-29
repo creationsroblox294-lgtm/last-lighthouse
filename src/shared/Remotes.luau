@@ -35,6 +35,7 @@ local EVENT_NAMES = {
 	"ShopBuy", -- client -> server: (itemId: string) Studio only: pretend-buy an item that has no product id yet
 	"ShopFx", -- server -> client: (kind: string, at: Vector3, who: string) fireworks and the foghorn
 	"FirstNight", -- server -> client: (kind: "Sting" | "Blackout") the first night's scares
+	"Rejoin", -- client -> server: take me back to the crew I dropped out of
 	"JoinBoat", -- client -> server: (boatName: string) the harbor's boat list: put me on that boat
 	"Trade", -- client -> server: (itemId: string) buy from the trader
 	"Traded", -- server -> client: (buyer: Player, itemId: string) someone traded for something

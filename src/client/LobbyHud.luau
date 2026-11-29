@@ -69,7 +69,7 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 	---------------------------------------------------------------------------
 	-- Your card
 	---------------------------------------------------------------------------
-	local card, cardScale = panel(gui, "PlayerCard", Vector2.new(0, 0), UDim2.fromOffset(12, TOP), UDim2.fromOffset(312, 112))
+	local card, cardScale = panel(gui, "PlayerCard", Vector2.new(0, 0), UDim2.fromOffset(12, TOP), UDim2.fromOffset(312, 152))
 	table.insert(scales, cardScale)
 	local face = Instance.new("ImageLabel")
 	face.BackgroundColor3 = UISkin.Raise
@@ -118,6 +118,28 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 	dotCorner.Parent = dot
 	local daily = text(card, UDim2.fromOffset(30, 90), UDim2.new(1, -44, 0, 16), Typography.SemiBold, 12, UISkin.Soft)
 
+	-- the daily chest's seven days
+	local streakLabel = text(card, UDim2.fromOffset(16, 110), UDim2.fromOffset(120, 14), Typography.SemiBold, 9, UISkin.Soft)
+	streakLabel.Text = "DAILY CHEST"
+	local streakInfo = text(card, UDim2.new(1, -136, 0, 108), UDim2.fromOffset(122, 16), Typography.SemiBold, 11, UISkin.Text)
+	streakInfo.TextXAlignment = Enum.TextXAlignment.Right
+	local pips: { Frame } = {}
+	for i = 1, #Config.Lobby.Streak do
+		local pip = Instance.new("Frame")
+		pip.BorderSizePixel = 0
+		pip.Position = UDim2.fromOffset(84 + (i - 1) * 13, 113)
+		pip.Size = UDim2.fromOffset(if i == #Config.Lobby.Streak then 11 else 9, 9)
+		pip.ZIndex = 3
+		pip.Parent = card
+		local pipCorner = Instance.new("UICorner")
+		pipCorner.CornerRadius = UDim.new(1, 0)
+		pipCorner.Parent = pip
+		pips[i] = pip
+	end
+	-- the collection
+	local collection = text(card, UDim2.fromOffset(16, 128), UDim2.new(1, -32, 0, 14), Typography.SemiBold, 10, UISkin.Soft)
+	collection.RichText = true
+
 	local function refreshCard()
 		local id = player:GetAttribute("Title")
 		local shown, color = "Castaway", UISkin.Brass
@@ -137,6 +159,18 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		daily.Text = if claimed
 			then "Daily tide bonus claimed. Back tomorrow"
 			else `Daily tide bonus ready: +{Config.Keeper.Earn.DailyBonus} Brass for your first storm`
+		-- streak: days already banked are brass, today's is green until it is opened
+		local day = math.clamp(num(player, "ChestStreak"), 1, #pips)
+		local open = player:GetAttribute("DailyChestOpen") == true
+		for i, pip in pips do
+			local done = i < day or (i == day and not open)
+			pip.BackgroundColor3 = if done then UISkin.Brass elseif i == day then UISkin.Good else Color3.fromRGB(70, 74, 84)
+		end
+		local pay = Config.Lobby.Streak[day] or 0
+		streakInfo.Text = if open then `Day {day}: {pay} Brass` else `Day {day} opened`
+		streakInfo.TextColor3 = if open then UISkin.Good else UISkin.Soft
+		local gold = "#c9a462"
+		collection.Text = `ENDINGS <font color="{gold}">{num(player, "ColEndings")}/{#Config.Ending.Order}</font>   LETTERS <font color="{gold}">{num(player, "ColLetters")}/{#Config.Jobs.Letters}</font>   JOBS <font color="{gold}">{num(player, "ColJobs")}/{#Config.Jobs.List}</font>`
 	end
 	table.insert(connections, player.AttributeChanged:Connect(refreshCard))
 	refreshCard()
@@ -282,6 +316,30 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 	under.Text = "Quick play: joins a crew with room, or takes a free boat"
 	under.ZIndex = 4
 	under.Parent = gui
+	-- back to a crew you dropped out of (RejoinService sets the attribute)
+	local rejoin = Instance.new("TextButton")
+	rejoin.Name = "Rejoin"
+	rejoin.AnchorPoint = Vector2.new(0.5, 1)
+	rejoin.Position = UDim2.new(0.5, 0, 1, -128)
+	rejoin.Size = UDim2.fromOffset(250, 40)
+	rejoin.FontFace = Typography.Bold
+	rejoin.TextSize = 16
+	rejoin.Text = "Rejoin your crew"
+	rejoin.Visible = false
+	rejoin.ZIndex = 5
+	rejoin.Parent = gui
+	UISkin.button(rejoin)
+	rejoin.TextColor3 = UISkin.Good
+	table.insert(connections, rejoin.Activated:Connect(function()
+		rejoin.Text = "Finding your crew..."
+		Remotes.event("Rejoin"):FireServer()
+		task.delay(8, function()
+			if alive then
+				rejoin.Text = "Rejoin your crew"
+			end
+		end)
+	end))
+
 	local stroke = play:FindFirstChildOfClass("UIStroke")
 	local pulse: Tween? = nil
 	if stroke then
@@ -328,6 +386,7 @@ function LobbyHud.Start(gui: ScreenGui, hint: TextLabel, play: GuiObject, boatFo
 		-- narrow screens: the list and the news would run into the title and PLAY
 		newsPanel.Visible = v.X >= 900
 		under.Visible = play.Visible
+		rejoin.Visible = play.Visible and player:GetAttribute("RejoinAvailable") == true
 		refreshBoats()
 	end))
 	refreshBoats()

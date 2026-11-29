@@ -117,7 +117,7 @@ local function teleportParty(boat: Boat, party: { Player })
 		end
 		local options = Instance.new("TeleportOptions")
 		options.ReservedServerAccessCode = code
-		options:SetTeleportData({ party = ids, boat = boat.model.Name })
+		options:SetTeleportData({ party = ids, boat = boat.model.Name, code = code }) -- code: so the game server can let a dropped player back in (RejoinService)
 		for attempt = 1, 3 do
 			local sent = pcall(function()
 				TeleportService:TeleportAsync(game.PlaceId, party, options)

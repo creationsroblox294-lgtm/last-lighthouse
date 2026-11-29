@@ -566,13 +566,13 @@ Config.Ending = {
 ---------------------------------------------------------------------------
 Config.Shop = {
 	PackBonus = 10, -- Bigger Pack: extra backpack slots
-	VipDailyChest = 100, -- VIP Keeper: what the daily chest pays (40 without)
+	VipChestMultiplier = 2, -- VIP Keeper: the daily chest pays this many times as much
 	Stocked = { Wood = 12, Oil = 4, Fish = 4 }, -- Well-Stocked Boat: in storage at the start of a run
 	Passes = {
 		{ Key = "DoubleBrass", Id = 0, Price = 249, Name = "Double Brass", Icon = "Brass", Text = "Earn twice the Brass from everything, forever." },
 		{ Key = "StockedBoat", Id = 0, Price = 299, Name = "Well-Stocked Boat", Icon = "Wood", Text = "Your crew starts every run with 12 wood, 4 oil and 4 fish in storage." },
 		{ Key = "BiggerPack", Id = 0, Price = 149, Name = "Bigger Pack", Icon = "Backpack", Text = "Carry 10 more in your backpack on every run." },
-		{ Key = "VIP", Id = 0, Price = 199, Name = "VIP Keeper", Icon = "LampFlame", Text = "A gold glow at your feet, and the daily chest pays 100 Brass." },
+		{ Key = "VIP", Id = 0, Price = 199, Name = "VIP Keeper", Icon = "LampFlame", Text = "A gold glow at your feet, and the daily chest pays double." },
 	},
 	Products = {
 		{ Key = "Brass500", Id = 0, Price = 49, Name = "Purse of Brass", Icon = "Brass", Text = "500 Brass for the Locker.", Brass = 500 },
@@ -601,6 +601,22 @@ Config.FirstNight = {
 	BlackoutSeconds = 2.4,
 	Sting = "rbxassetid://71717589973951",
 }
+
+---------------------------------------------------------------------------
+-- The collection (CollectionService): what a keeper has done across every run, saved for good.
+-- Endings seen, the most letters read in one run, and every side job ever finished. Each
+-- milestone pays Brass once; the Locker has a title for finishing each of the three.
+---------------------------------------------------------------------------
+Config.Collection = {
+	NewEnding = 200, -- the first time you see each ending
+	AllEndings = 1000,
+	AllLetters = 300, -- the first time you read all six in one run
+	NewJob = 15, -- the first time you finish each side job
+	AllJobs = 500,
+}
+
+-- Rejoin (RejoinService): a crew's server is remembered for this long after you drop out of it
+Config.Rejoin = { Seconds = 1800, RefreshSeconds = 240 }
 
 -- The Scar and its cave (tools/BuildRavine.luau carves it, tools/BuildCampAndCave.luau dresses it).
 -- Ore and crystal nodes are models in Map.Cave.Nodes with a "Node" attribute.
@@ -660,12 +676,17 @@ Config.Keeper = {
 			Blurb = "Each run, bring 2 wood and 1 scrap per tier into the crew's storage." },
 		{ Id = "OldSalt", Name = "Old Salt", Costs = { 300, 800, 1600 }, PerTier = 10,
 			Blurb = "+10% Brass from everything per tier." },
+		{ Id = "OilReserve", Name = "Oil Reserve", Costs = { 250, 700, 1500 }, PerTier = 1,
+			Blurb = "Each run, bring 1 tin of lamp oil per tier into the crew's storage." },
 	},
 	-- A lantern that hangs from your belt and glows: everyone sees it in the dark
 	Lanterns = {
 		{ Id = "Warm", Name = "Ship's Lantern", Cost = 100, Color = Color3.fromRGB(255, 176, 96), Blurb = "A plain brass lantern with a warm flame." },
 		{ Id = "SeaGlass", Name = "Sea-Glass Lantern", Cost = 450, Color = Color3.fromRGB(96, 255, 214), Blurb = "Green glass from a wreck. Glows like shallow water." },
 		{ Id = "Violet", Name = "Storm-Violet Lantern", Cost = 1000, Color = Color3.fromRGB(186, 110, 255), Blurb = "Burns the colour of lightning in a storm cloud." },
+		{ Id = "Ember", Name = "Ember Lantern", Cost = 250, Color = Color3.fromRGB(255, 96, 64), Blurb = "A low red flame, like the last coal in the stove." },
+		{ Id = "Frost", Name = "Frost Lantern", Cost = 700, Color = Color3.fromRGB(170, 220, 255), Blurb = "Pale and cold. It looks like moonlight on ice." },
+		{ Id = "Abyss", Name = "Deepwater Lantern", Cost = 1800, Color = Color3.fromRGB(40, 150, 190), Sparkle = true, Blurb = "The blue of the sea a long way down, and something glitters in it." },
 		{ Id = "Gilded", Name = "Gilded Keeper's Lantern", Cost = 2500, Color = Color3.fromRGB(255, 222, 120), Sparkle = true, Blurb = "Solid gold, and it throws sparks. Only real keepers carry one." },
 	},
 	-- Codes (the Codes button): each pays Brass once per player. Upper-case; players can type any case.
@@ -688,6 +709,13 @@ Config.Keeper = {
 		{ Id = "Lamplighter", Name = "Lamplighter", Cost = 150, Color = Color3.fromRGB(255, 200, 110), Blurb = "For the ones who keep the flame fed." },
 		{ Id = "StormChaser", Name = "Storm Chaser", BestStorm = 10, Color = Color3.fromRGB(140, 200, 255), Blurb = "Survive to storm 10." },
 		{ Id = "WaveBreaker", Name = "Wave Breaker", RunsWon = 1, Color = Color3.fromRGB(120, 255, 220), Blurb = "Keep the light burning through every storm." },
+		{ Id = "Beachcomber", Name = "Beachcomber", Cost = 400, Color = Color3.fromRGB(226, 206, 160), Blurb = "Nothing washes up that you don't find first." },
+		{ Id = "FogWalker", Name = "Fog Walker", Cost = 900, Color = Color3.fromRGB(176, 190, 204), Blurb = "You go out when the others come in." },
+		{ Id = "Lampwright", Name = "Lampwright", Cost = 1600, Color = Color3.fromRGB(255, 176, 96), Blurb = "You know the lamp like Tobias does." },
+		{ Id = "Faithful", Name = "The Faithful", Stat = "StreakBest", Need = 7, Color = Color3.fromRGB(255, 214, 150), Blurb = "Open the daily chest seven days running." },
+		{ Id = "Archivist", Name = "Archivist", Stat = "ColLetters", Need = 6, Color = Color3.fromRGB(200, 226, 210), Blurb = "Read all six of the last keeper's letters in one run." },
+		{ Id = "OddJobber", Name = "Jack of All Trades", Stat = "ColJobs", Need = 13, Color = Color3.fromRGB(150, 220, 160), Blurb = "Finish every one of the side jobs at least once." },
+		{ Id = "EveryDawn", Name = "Seen Every Dawn", Stat = "ColEndings", Need = 3, Color = Color3.fromRGB(255, 190, 220), Blurb = "See all three endings." },
 		{ Id = "Keeper", Name = "Keeper of the Light", Cost = 3000, Color = Color3.fromRGB(255, 226, 130), Blurb = "The rarest title on the coast." },
 	},
 }
@@ -873,7 +901,9 @@ Config.Lobby = {
 	},
 	TipSeconds = 7,
 	-- things to do in the harbor (tools/BuildLobbyLife.luau, HarborService, LobbyLife)
-	DailyChest = 40, -- Brass, once a day (UTC)
+	DailyChest = 40, -- Brass, once a day (UTC): day 1 of the streak
+	-- the daily chest pays more each day in a row, then starts over. Miss a day and it is day 1 again.
+	Streak = { 40, 50, 60, 75, 90, 110, 300 },
 	SecretChest = 150, -- Brass, once ever: the chest hidden on the north headland
 	TelescopeSeconds = 7,
 	Folk = { -- who you can talk to; each press of the prompt says the next line

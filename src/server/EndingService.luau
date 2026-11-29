@@ -17,6 +17,7 @@ local Config = require(Shared:WaitForChild("Config"))
 local Remotes = require(Shared:WaitForChild("Remotes"))
 local SharedState = require(Shared:WaitForChild("SharedState"))
 local StormDirector = require(script.Parent:WaitForChild("StormDirector"))
+local CollectionService = require(script.Parent:WaitForChild("CollectionService"))
 
 local EndingService = {}
 
@@ -66,7 +67,11 @@ function EndingService.Start()
 			return
 		end
 		local s = stats()
-		remote:FireAllClients(pick(s), s)
+		local id = pick(s)
+		remote:FireAllClients(id, s)
+		for _, player in Players:GetPlayers() do
+			CollectionService.RecordEnding(player, id)
+		end
 	end)
 	if RunService:IsStudio() then
 		Workspace:GetAttributeChangedSignal("DebugEnding"):Connect(function()

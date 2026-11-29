@@ -314,6 +314,8 @@ function KeeperController.Start()
 			return num("BestStorm") >= t.BestStorm
 		elseif t.RunsWon then
 			return num("RunsWon") >= t.RunsWon
+		elseif t.Stat then
+			return num(t.Stat) >= t.Need
 		end
 		return true
 	end
