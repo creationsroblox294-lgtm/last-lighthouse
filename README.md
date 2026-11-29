@@ -501,5 +501,7 @@ Living through storm 20 plays a film (`EndingController`) and one of three endin
 ## Harbor screen
 `LobbyHud` adds the player card (face, title, level, best storm, lights kept, daily bonus), the boat list with Join / Take buttons (`JoinBoat` remote), what's new (`Config.Lobby.News`) and turning tips (`Config.Lobby.Tips`) around the PLAY button.
 
+`tools/DressLobby.luau` fills the harbor in (`Lobby.Dressing`): a treeline and wooded hills, bushes, snags, boulders, pebbles and driftwood from the Nature meshes. The dusk lighting in `LobbyController.dusk()` is warmer where the sun lands and less of an orange wash; the boat signs are smaller and sit overhead.
+
 ## Syncing scripts into Studio without retyping
 `tools/SyncFromImage.luau` reads script sources out of a PNG (pixels = JSON of sources) that was uploaded as a Decal, and sets each script's Source. Claude packs the changed files with its `pack.py`, uploads the image through Open Cloud, and runs the loader with the decal id.

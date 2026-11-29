@@ -78,14 +78,15 @@ local function dusk()
 		-- the sun is just above the sea, straight out past the end of the dock
 		ClockTime = 17.78,
 		GeographicLatitude = 38,
-		Brightness = 2.8,
-		Ambient = Color3.fromRGB(70, 62, 80),
-		OutdoorAmbient = Color3.fromRGB(150, 118, 128),
-		ColorShift_Top = Color3.fromRGB(255, 170, 110),
-		ColorShift_Bottom = Color3.fromRGB(60, 40, 80),
+		-- a real dusk, not an orange filter: the low sun warms what it touches and the shade goes blue
+		Brightness = 3,
+		Ambient = Color3.fromRGB(86, 78, 88),
+		OutdoorAmbient = Color3.fromRGB(156, 134, 132),
+		ColorShift_Top = Color3.fromRGB(255, 188, 136),
+		ColorShift_Bottom = Color3.fromRGB(50, 50, 78),
 		EnvironmentDiffuseScale = 0.6,
 		EnvironmentSpecularScale = 0.8,
-		ExposureCompensation = 0.2,
+		ExposureCompensation = 0.45,
 		FogEnd = 100000,
 	})
 	-- our own atmosphere / colour grade / bloom / sun rays; the game's ones are hidden meanwhile
@@ -110,18 +111,18 @@ local function dusk()
 	atm.Name = "LobbyAtmosphere"
 	atm.Density = 0.3
 	atm.Offset = 0.1
-	atm.Color = Color3.fromRGB(255, 184, 140)
-	atm.Decay = Color3.fromRGB(120, 86, 128)
-	atm.Glare = 2.2
-	atm.Haze = 1.6
+	atm.Color = Color3.fromRGB(240, 186, 150)
+	atm.Decay = Color3.fromRGB(98, 88, 116)
+	atm.Glare = 1.6
+	atm.Haze = 1.8
 	atm.Parent = Lighting
 	keep(atm)
 	local cc = Instance.new("ColorCorrectionEffect")
 	cc.Name = "LobbyGrade"
 	cc.Brightness = 0.02
-	cc.Contrast = 0.08
-	cc.Saturation = 0.15
-	cc.TintColor = Color3.fromRGB(255, 238, 226)
+	cc.Contrast = 0.1
+	cc.Saturation = 0.02
+	cc.TintColor = Color3.fromRGB(255, 240, 228)
 	cc.Parent = Lighting
 	keep(cc)
 	local bloom = Instance.new("BloomEffect")
@@ -488,9 +489,9 @@ local function makeSign(boat: Model): Sign?
 	end
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "BoatSign"
-	bb.Size = UDim2.fromScale(8, 3.9) -- studs, so it shrinks with distance like a real sign
-	bb.StudsOffset = Vector3.new(0, 2.4, 0)
-	bb.MaxDistance = 110
+	bb.Size = UDim2.fromScale(5.6, 2.75) -- studs, so it shrinks with distance like a real sign
+	bb.StudsOffset = Vector3.new(0, 4.4, 0) -- over your head when you stand at it, not in your face
+	bb.MaxDistance = 90
 	bb.LightInfluence = 0
 	bb.Adornee = board
 	local back = Instance.new("Frame")
